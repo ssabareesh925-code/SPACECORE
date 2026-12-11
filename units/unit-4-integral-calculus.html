@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080912">
+<title>Unit IV — Integral Calculus | SPACECORE</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.unit-hero {
+  padding:85px 8%;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(255,184,91,.17),transparent 45%),
+    radial-gradient(ellipse at 15% 85%,rgba(154,123,255,.09),transparent 40%),
+    #080c19;
+  border-bottom:1px solid var(--border);
+}
+.unit-hero h1 {
+  font:700 clamp(43px,7vw,78px) var(--display);
+  letter-spacing:-3px;
+  line-height:1.1;
+}
+.unit-hero h1 span {color:#ffc16f}
+.unit-hero p:not(.eyebrow) {
+  color:var(--muted);
+  max-width:700px;
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.9;
+}
+.unit-layout {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:45px;
+  padding:55px 8% 100px;
+  align-items:start;
+}
+.unit-sidebar {
+  position:sticky;
+  top:100px;
+  padding:22px;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.unit-sidebar h3 {
+  font:600 15px var(--display);
+  margin-bottom:17px;
+}
+.unit-sidebar a {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 8px;
+  border-left:2px solid transparent;
+}
+.unit-sidebar a:hover {
+  color:#ffc16f;
+  border-color:#ffc16f;
+}
+.lesson {margin-bottom:65px;scroll-margin-top:100px}
+.lesson-label {
+  color:#ffc16f;
+  font:11px var(--mono);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+.lesson h2 {
+  font:600 clamp(26px,3.5vw,36px) var(--display);
+  margin-bottom:20px;
+}
+.lesson h3 {
+  font:600 19px var(--display);
+  margin:27px 0 12px;
+}
+.lesson p,.lesson li {
+  color:#a8b2c9;
+  font-size:13px;
+  line-height:2;
+}
+.lesson ul,.lesson ol {padding-left:22px;margin:12px 0}
+.math-box {
+  padding:22px;
+  margin:20px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-left:3px solid #ffc16f;
+  border-radius:5px;
+  overflow-x:auto;
+}
+.math-box strong {
+  display:block;
+  color:#ffd39a;
+  font:12px var(--mono);
+  margin-bottom:12px;
+}
+.equation {
+  color:#f0f3ff;
+  font:16px var(--mono);
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.example {
+  padding:25px;
+  margin:22px 0;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.example-tag {
+  color:#ffc16f;
+  font:10px var(--mono);
+  letter-spacing:2px;
+}
+.example h3 {margin:12px 0}
+.step {
+  padding:13px 16px;
+  margin:12px 0;
+  background:#0b1120;
+  border-left:2px solid #ffc16f;
+}
+.step strong {
+  color:#ffd39a;
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+.step p {font-family:var(--mono);font-size:12px}
+.concept-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+.concept {
+  padding:20px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+.concept h3 {margin:0 0 8px;color:#ffd39a;font-size:16px}
+.concept p {font-size:12px}
+.note {
+  padding:17px;
+  margin:20px 0;
+  background:rgba(255,193,111,.07);
+  border:1px solid rgba(255,193,111,.25);
+  border-radius:5px;
+}
+.note p {color:#ffdfb8}
+.tool-panel {
+  padding:25px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:20px;
+}
+.tool-panel label {
+  display:block;
+  color:#bdc8dc;
+  font-size:12px;
+  margin:13px 0 7px;
+}
+.tool-panel input,.tool-panel select {
+  width:100%;
+  padding:12px;
+  background:#080d1a;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  outline:none;
+}
+.tool-panel input:focus {border-color:#ffc16f}
+.action-btn {
+  border:0;
+  padding:13px 20px;
+  margin-top:16px;
+  width:100%;
+  color:#07101b;
+  background:linear-gradient(100deg,#ffd39a,#ffc16f);
+  border-radius:5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.tool-result {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  background:#0a1821;
+  border:1px solid rgba(255,193,111,.3);
+  border-radius:5px;
+}
+.tool-result.show {display:block}
+.tool-result p {
+  color:#ffdfb8;
+  font-family:var(--mono);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.quiz-question {
+  padding:22px;
+  margin:16px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.quiz-question p {color:white;margin-bottom:12px}
+.quiz-question label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:8px 0;
+  cursor:pointer;
+}
+.quiz-question input {accent-color:#ffc16f;margin-right:8px}
+.quiz-feedback {
+  color:#ffdfb8;
+  font-size:12px;
+  margin-top:10px;
+}
+.lesson-progress {
+  height:5px;
+  background:#1a2438;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:15px;
+}
+.lesson-progress div {
+  height:100%;
+  width:0;
+  background:#ffc16f;
+  transition:.3s;
+}
+.unit-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:30px;
+  border-top:1px solid var(--border);
+}
+.unit-navigation a {color:#ffd39a;font-size:12px}
+@media(max-width:850px) {
+  .unit-layout {grid-template-columns:1fr}
+  .unit-sidebar {position:relative;top:auto}
+  .unit-sidebar nav {display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px) {
+  .concept-grid {grid-template-columns:1fr}
+  .math-box,.example {padding:16px}
+  .equation {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#mathematics">Mathematics</a>
+    <a href="../labs.html">Space Labs</a>
+    <a href="../team.html">Our Team</a>
+  </nav>
+</header>
+
+<section class="unit-hero">
+  <p class="eyebrow">ACADEMIC ARCHIVE / U23MA102 / UNIT 04</p>
+  <h1>THE ART OF<br><span>ACCUMULATION.</span></h1>
+  <p>
+    From tiny mathematical changes to complete quantities,
+    discover how integration measures accumulated values,
+    evaluates areas and helps engineers understand physical systems.
+  </p>
+  <p style="font-family:var(--mono);font-size:11px;color:#ffd39a;margin-top:25px">
+    UNIT 04 · INTEGRAL CALCULUS · 2026
+  </p>
+</section>
+
+<div class="unit-layout">
+
+<aside class="unit-sidebar">
+  <h3>UNIT CONTENTS</h3>
+  <nav>
+    <a href="#introduction">01. Introduction</a>
+    <a href="#fundamentals">02. Fundamentals</a>
+    <a href="#standard">03. Standard Integrals</a>
+    <a href="#substitution">04. Substitution</a>
+    <a href="#parts">05. Integration by Parts</a>
+    <a href="#partial-fractions">06. Partial Fractions</a>
+    <a href="#definite">07. Definite Integrals</a>
+    <a href="#properties">08. Properties</a>
+    <a href="#applications">09. Applications</a>
+    <a href="#calculator">10. Integration Lab</a>
+    <a href="#quiz">11. Practice Quiz</a>
+  </nav>
+  <div class="lesson-progress"><div id="progressBar"></div></div>
+  <p id="progressText" style="font-size:10px;color:var(--muted);margin-top:8px">0% explored</p>
+</aside>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<section class="lesson" id="introduction">
+  <p class="lesson-label">SECTION 01 / FOUNDATIONS</p>
+  <h2>Introduction to Integral Calculus</h2>
+
+  <p>
+    Integral calculus is the branch of mathematics concerned with
+    accumulation, areas, volumes and the recovery of functions
+    from their derivatives.
+  </p>
+
+  <p>
+    Integration is commonly described as the reverse process
+    of differentiation.
+  </p>
+
+  <div class="math-box">
+    <strong>INTEGRAL NOTATION</strong>
+    <div class="equation">
+      ∫ f(x) dx = F(x) + C
+    </div>
+    <p>
+      Here, F'(x) = f(x), and C represents the arbitrary constant
+      of integration.
+    </p>
+  </div>
+
+  <h3>Why is integration important?</h3>
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Area</h3>
+      <p>Calculate the area between curves and the coordinate axes.</p>
+    </div>
+    <div class="concept">
+      <h3>Volume</h3>
+      <p>Determine volumes of solids using suitable integration methods.</p>
+    </div>
+    <div class="concept">
+      <h3>Motion</h3>
+      <p>Recover displacement from velocity and velocity from acceleration.</p>
+    </div>
+    <div class="concept">
+      <h3>Engineering</h3>
+      <p>Calculate accumulated quantities in physical and mathematical models.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDAMENTALS -->
+
+<section class="lesson" id="fundamentals">
+  <p class="lesson-label">SECTION 02 / BASIC PRINCIPLES</p>
+  <h2>Fundamentals of Integration</h2>
+
+  <h3>Indefinite Integration</h3>
+  <p>
+    An indefinite integral represents a family of antiderivatives
+    of a function. It includes an arbitrary constant because
+    the derivative of any constant is zero.
+  </p>
+
+  <div class="math-box">
+    <strong>GENERAL FORM</strong>
+    <div class="equation">
+      ∫ f(x) dx = F(x) + C
+    </div>
+  </div>
+
+  <h3>Definite Integration</h3>
+  <p>
+    A definite integral has specified lower and upper limits.
+    It produces a numerical value when the integral exists.
+  </p>
+
+  <div class="math-box">
+    <strong>DEFINITE INTEGRAL</strong>
+    <div class="equation">
+      ∫ₐᵇ f(x) dx = F(b) − F(a)
+    </div>
+    <p>Here F'(x) = f(x).</p>
+  </div>
+
+  <h3>Power Rule of Integration</h3>
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C
+    </div>
+    <p>Valid for n ≠ −1.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 01</span>
+    <h3>Evaluate ∫ x⁴ dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — APPLY THE POWER RULE</strong>
+      <p>∫ x⁴ dx = x⁵/5 + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">x⁵/5 + C</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 02</span>
+    <h3>Evaluate ∫ (3x² + 4x − 5) dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — INTEGRATE EACH TERM</strong>
+      <p>= 3(x³/3) + 4(x²/2) − 5x + C</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — SIMPLIFY</strong>
+      <p>= x³ + 2x² − 5x + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">x³ + 2x² − 5x + C</div>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARD INTEGRALS -->
+
+<section class="lesson" id="standard">
+  <p class="lesson-label">SECTION 03 / FORMULA ARCHIVE</p>
+  <h2>Standard Integrals</h2>
+
+  <p>
+    Standard integration formulas are essential tools for solving
+    a wide range of mathematical problems.
+  </p>
+
+  <h3>Algebraic Integrals</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ 1 dx = x + C<br><br>
+      ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1<br><br>
+      ∫ 1/x dx = ln|x| + C<br><br>
+      ∫ (ax+b)ⁿ dx = (ax+b)ⁿ⁺¹/[a(n+1)] + C
+    </div>
+  </div>
+
+  <h3>Trigonometric Integrals</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ sin x dx = −cos x + C<br><br>
+      ∫ cos x dx = sin x + C<br><br>
+      ∫ sec² x dx = tan x + C<br><br>
+      ∫ cosec² x dx = −cot x + C<br><br>
+      ∫ sec x tan x dx = sec x + C<br><br>
+      ∫ cosec x cot x dx = −cosec x + C
+    </div>
+  </div>
+
+  <h3>Exponential and Logarithmic Integrals</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ eˣ dx = eˣ + C<br><br>
+      ∫ aˣ dx = aˣ/ln a + C<br><br>
+      ∫ ln x dx = x ln x − x + C
+    </div>
+  </div>
+
+  <h3>Important Inverse Trigonometric Forms</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ dx/√(a²−x²) = sin⁻¹(x/a) + C<br><br>
+      ∫ dx/(a²+x²) = (1/a)tan⁻¹(x/a) + C<br><br>
+      ∫ dx/(x√(x²−a²)) = (1/a)sec⁻¹(|x|/a) + C
+    </div>
+    <p>These standard forms assume a is positive and the expressions are defined on the relevant domain.</p>
+  </div>
+
+  <div class="note">
+    <p>
+      Always verify an indefinite integral by differentiating
+      your final answer. The derivative should reproduce the
+      original integrand.
+    </p>
+  </div>
+</section>
+
+<!-- SUBSTITUTION -->
+
+<section class="lesson" id="substitution">
+  <p class="lesson-label">SECTION 04 / INTEGRATION TECHNIQUES</p>
+  <h2>Integration by Substitution</h2>
+
+  <p>
+    Substitution simplifies an integral by replacing a complicated
+    expression with a new variable. It is particularly useful
+    when the integrand contains a function and its derivative.
+  </p>
+
+  <div class="math-box">
+    <strong>SUBSTITUTION FORMULA</strong>
+    <div class="equation">
+      Let u = g(x)<br>
+      du = g'(x) dx<br><br>
+      ∫ f(g(x))g'(x) dx = ∫ f(u) du
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 03</span>
+    <h3>Evaluate ∫ 2x(x² + 1)⁴ dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — SUBSTITUTE</strong>
+      <p>Let u = x² + 1</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE</strong>
+      <p>du = 2x dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — REWRITE THE INTEGRAL</strong>
+      <p>= ∫ u⁴ du</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — INTEGRATE</strong>
+      <p>= u⁵/5 + C</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 5 — SUBSTITUTE BACK</strong>
+      <p>= (x² + 1)⁵/5 + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">(x² + 1)⁵/5 + C</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTS -->
+
+<section class="lesson" id="parts">
+  <p class="lesson-label">SECTION 05 / ADVANCED TECHNIQUE</p>
+  <h2>Integration by Parts</h2>
+
+  <p>
+    Integration by parts is used to integrate products of
+    functions when direct integration is difficult.
+  </p>
+
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      ∫ u dv = uv − ∫ v du
+    </div>
+  </div>
+
+  <h3>Choosing u and dv</h3>
+  <p>
+    A useful selection guideline is often remembered through
+    the order LIATE:
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      L — Logarithmic<br>
+      I — Inverse trigonometric<br>
+      A — Algebraic<br>
+      T — Trigonometric<br>
+      E — Exponential
+    </div>
+    <p>This is a helpful heuristic, not a universal rule.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 04</span>
+    <h3>Evaluate ∫ x eˣ dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — CHOOSE u AND dv</strong>
+      <p>u = x, dv = eˣ dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — FIND du AND v</strong>
+      <p>du = dx, v = eˣ</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — APPLY THE FORMULA</strong>
+      <p>∫ x eˣ dx = x eˣ − ∫ eˣ dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — SIMPLIFY</strong>
+      <p>= x eˣ − eˣ + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">eˣ(x − 1) + C</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 05</span>
+    <h3>Evaluate ∫ x cos x dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — CHOOSE</strong>
+      <p>u = x, dv = cos x dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE AND INTEGRATE</strong>
+      <p>du = dx, v = sin x</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — APPLY PARTS</strong>
+      <p>= x sin x − ∫ sin x dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — SIMPLIFY</strong>
+      <p>= x sin x + cos x + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">x sin x + cos x + C</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTIAL FRACTIONS -->
+
+<section class="lesson" id="partial-fractions">
+  <p class="lesson-label">SECTION 06 / RATIONAL FUNCTIONS</p>
+  <h2>Integration by Partial Fractions</h2>
+
+  <p>
+    Partial fraction decomposition expresses a rational function
+    as a sum of simpler fractions that can be integrated separately.
+  </p>
+
+  <h3>Basic Forms</h3>
+  <div class="math-box">
+    <div class="equation">
+      A/(x−a)<br><br>
+      A/(x−a) + B/(x−b)<br><br>
+      A/(x−a) + B/(x−a)²
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 06</span>
+    <h3>Evaluate ∫ 1/(x² − 1) dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — FACTORISE</strong>
+      <p>x² − 1 = (x − 1)(x + 1)</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DECOMPOSE</strong>
+      <p>1/[(x−1)(x+1)] = A/(x−1) + B/(x+1)</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — FIND CONSTANTS</strong>
+      <p>1 = A(x+1) + B(x−1)</p>
+      <p>Setting x = 1 gives A = 1/2.</p>
+      <p>Setting x = −1 gives B = −1/2.</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — INTEGRATE</strong>
+      <p>= (1/2)∫1/(x−1) dx − (1/2)∫1/(x+1) dx</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 5 — SIMPLIFY</strong>
+      <p>= (1/2)ln|x−1| − (1/2)ln|x+1| + C</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">
+        (1/2) ln |(x−1)/(x+1)| + C
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEFINITE -->
+
+<section class="lesson" id="definite">
+  <p class="lesson-label">SECTION 07 / DEFINITE INTEGRATION</p>
+  <h2>Definite Integrals</h2>
+
+  <p>
+    A definite integral evaluates the accumulated signed area
+    under a function between two specified limits.
+  </p>
+
+  <div class="math-box">
+    <strong>FUNDAMENTAL THEOREM OF CALCULUS</strong>
+    <div class="equation">
+      ∫ₐᵇ f(x) dx = F(b) − F(a)
+    </div>
+    <p>Provided F is an antiderivative of f and the required conditions hold.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 07</span>
+    <h3>Evaluate ∫₀² x² dx.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — INTEGRATE</strong>
+      <p>∫ x² dx = x³/3</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — APPLY THE LIMITS</strong>
+      <p>= [x³/3]₀²</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — SUBSTITUTE UPPER LIMIT</strong>
+      <p>= 8/3 − 0</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">8/3</div>
+    </div>
+  </div>
+
+  <h3>Area Under a Curve</h3>
+  <p>
+    When f(x) is non-negative throughout the interval [a,b],
+    its definite integral gives the area under the curve and
+    above the x-axis.
+  </p>
+
+  <div class="math-box">
+    <div class="equation">
+      Area = ∫ₐᵇ f(x) dx
+    </div>
+  </div>
+
+  <div class="note">
+    <p>
+      A definite integral is a signed area. Regions below the
+      x-axis contribute negative values. Geometrical area may
+      require splitting the interval or integrating |f(x)|.
+    </p>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+
+<section class="lesson" id="properties">
+  <p class="lesson-label">SECTION 08 / IMPORTANT RESULTS</p>
+  <h2>Properties of Definite Integrals</h2>
+
+  <h3>1. Reversal of Limits</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ₐᵇ f(x) dx = −∫ᵦₐ f(x) dx
+    </div>
+  </div>
+
+  <h3>2. Equal Limits</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ₐᵃ f(x) dx = 0
+    </div>
+  </div>
+
+  <h3>3. Splitting an Interval</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx
+    </div>
+  </div>
+
+  <h3>4. Linearity</h3>
+  <div class="math-box">
+    <div class="equation">
+      ∫ₐᵇ [f(x)+g(x)] dx<br>
+      = ∫ₐᵇ f(x) dx + ∫ₐᵇ g(x) dx
+    </div>
+  </div>
+
+  <h3>5. Symmetry for Even Functions</h3>
+  <p>
+    If f(−x) = f(x), the function is even.
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      ∫₋ₐᵃ f(x) dx = 2∫₀ᵃ f(x) dx
+    </div>
+  </div>
+
+  <h3>6. Symmetry for Odd Functions</h3>
+  <p>
+    If f(−x) = −f(x), the function is odd.
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      ∫₋ₐᵃ f(x) dx = 0
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="lesson" id="applications">
+  <p class="lesson-label">SECTION 09 / ENGINEERING APPLICATIONS</p>
+  <h2>Applications of Integral Calculus</h2>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Displacement</h3>
+      <p>Integrating velocity over time gives displacement change.</p>
+    </div>
+    <div class="concept">
+      <h3>Work</h3>
+      <p>Integration can calculate work done by a variable force.</p>
+    </div>
+    <div class="concept">
+      <h3>Area and Volume</h3>
+      <p>Integrals help calculate areas and volumes of geometrical regions.</p>
+    </div>
+    <div class="concept">
+      <h3>Electrical Systems</h3>
+      <p>Integrating current over time gives the change in electric charge.</p>
+    </div>
+  </div>
+
+  <h3>1. Motion and Displacement</h3>
+  <div class="math-box">
+    <strong>VELOCITY TO DISPLACEMENT</strong>
+    <div class="equation">
+      Δs = ∫ₜ₁ᵗ² v(t) dt
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 08</span>
+    <h3>A vehicle travels with velocity v(t) = 3t². Find its displacement change from t = 0 to t = 2.</h3>
+
+    <div class="step">
+      <strong>STEP 1 — SET UP THE INTEGRAL</strong>
+      <p>Δs = ∫₀² 3t² dt</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — INTEGRATE</strong>
+      <p>= [t³]₀²</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — EVALUATE</strong>
+      <p>= 8 − 0 = 8</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">Displacement change = 8 m</div>
+      <p>Assuming velocity is measured in metres per second and time in seconds.</p>
+    </div>
+  </div>
+
+  <h3>2. Work Done by a Variable Force</h3>
+  <div class="math-box">
+    <div class="equation">
+      W = ∫ₐᵇ F(x) dx
+    </div>
+    <p>For a force acting along the direction of motion.</p>
+  </div>
+
+  <h3>3. Electric Charge</h3>
+  <div class="math-box">
+    <div class="equation">
+      Q = ∫ₜ₁ᵗ² i(t) dt
+    </div>
+    <p>Here i(t) is current and Q is the accumulated charge change.</p>
+  </div>
+
+  <h3>4. Volume of Revolution</h3>
+  <p>
+    Rotating a suitable region around an axis can create a solid
+    whose volume is calculated using integration.
+  </p>
+  <div class="math-box">
+    <strong>DISK METHOD — ROTATION ABOUT THE X-AXIS</strong>
+    <div class="equation">
+      V = π∫ₐᵇ [f(x)]² dx
+    </div>
+    <p>For a region between y = f(x) and the x-axis, with f(x) non-negative.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="lesson" id="calculator">
+  <p class="lesson-label">SECTION 10 / INTERACTIVE EXPERIMENT</p>
+  <h2>Integration Lab</h2>
+
+  <p>
+    Experiment with polynomial integration. Enter coefficients
+    and explore the antiderivative and a definite integral.
+  </p>
+
+  <div class="tool-panel">
+    <p style="color:#ffd39a;font-family:var(--mono);font-size:12px">
+      FUNCTION MODEL
+    </p>
+    <div class="equation">
+      f(x) = ax³ + bx² + cx + d
+    </div>
+
+    <label for="intA">Coefficient a — x³</label>
+    <input id="intA" type="number" value="1" step="any">
+
+    <label for="intB">Coefficient b — x²</label>
+    <input id="intB" type="number" value="2" step="any">
+
+    <label for="intC">Coefficient c — x</label>
+    <input id="intC" type="number" value="3" step="any">
+
+    <label for="intD">Constant d</label>
+    <input id="intD" type="number" value="4" step="any">
+
+    <label for="lowerLimit">Lower limit</label>
+    <input id="lowerLimit" type="number" value="0" step="any">
+
+    <label for="upperLimit">Upper limit</label>
+    <input id="upperLimit" type="number" value="2" step="any">
+
+    <button class="action-btn" onclick="calculateIntegral()">CALCULATE INTEGRAL ↗</button>
+
+    <div class="tool-result" id="integralResult" aria-live="polite">
+      <p id="integralOutput"></p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>
+      This laboratory handles cubic polynomial functions only.
+      It calculates their antiderivatives and definite integrals
+      using the power rule.
+    </p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="lesson" id="quiz">
+  <p class="lesson-label">SECTION 11 / KNOWLEDGE ASSESSMENT</p>
+  <h2>Unit IV Practice Quiz</h2>
+  <p>Test your understanding of integral calculus.</p>
+
+  <div id="quizContainer"></div>
+
+  <button class="action-btn" onclick="submitQuiz()">SUBMIT ANSWERS ↗</button>
+
+  <div class="tool-result" id="quizResult" aria-live="polite">
+    <p id="quizOutput"></p>
+  </div>
+</section>
+
+<div class="unit-navigation">
+  <a href="unit-3-multivariable-calculus.html">← Previous: Unit III</a>
+  <a href="unit-5-differential-equations.html">Next: Unit V →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <p>Exploring the universe through the power of mathematics.</p>
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+
+<script>
+/* POLYNOMIAL INTEGRATION LAB */
+
+function calculateIntegral() {
+  const ids = [
+    "intA","intB","intC","intD",
+    "lowerLimit","upperLimit"
+  ];
+
+  const values = ids.map(id =>
+    Number(document.getElementById(id).value)
+  );
+
+  const output = document.getElementById("integralOutput");
+  const result = document.getElementById("integralResult");
+
+  if (values.some(value => !Number.isFinite(value))) {
+    output.textContent = "Please enter valid finite numbers.";
+    result.classList.add("show");
+    return;
+  }
+
+  const [a,b,c,d,L,U] = values;
+
+  function F(x) {
+    return a*x**4/4 + b*x**3/3 + c*x**2/2 + d*x;
+  }
+
+  const upperValue = F(U);
+  const lowerValue = F(L);
+  const definite = upperValue - lowerValue;
+
+  function numberText(value) {
+    if (Math.abs(value) < 1e-10) return "0";
+    return Number(value.toPrecision(10)).toString();
+  }
+
+  function formatTerms(terms) {
+    let output = "";
+
+    terms.forEach(([coefficient,variable,power]) => {
+      if (coefficient === 0) return;
+
+      const abs = Math.abs(coefficient);
+      const coeff = numberText(abs);
+
+      let term = "";
+
+      if (power === 0) {
+        term = coeff;
+      } else {
+        term = (abs === 1 ? "" : coeff) + variable;
+        if (power > 1) term += "^" + power;
+      }
+
+      if (!output) {
+        output = (coefficient < 0 ? "−" : "") + term;
+      } else {
+        output += coefficient < 0 ? " − " + term : " + " + term;
+      }
+    });
+
+    return output || "0";
+  }
+
+  const antiderivative = formatTerms([
+    [a/4,"x",4],
+    [b/3,"x",3],
+    [c/2,"x",2],
+    [d,"x",1]
+  ]);
+
+  output.textContent =
+    "ORIGINAL FUNCTION\n" +
+    "f(x) = " + formatTerms([
+      [a,"x",3],[b,"x",2],[c,"x",1],[d,"",0]
+    ]) + "\n\n" +
+
+    "INDEFINITE INTEGRAL\n" +
+    "F(x) = " + antiderivative + " + C\n\n" +
+
+    "UPPER LIMIT\n" +
+    "F(" + U + ") = " + numberText(upperValue) + "\n\n" +
+
+    "LOWER LIMIT\n" +
+    "F(" + L + ") = " + numberText(lowerValue) + "\n\n" +
+
+    "DEFINITE INTEGRAL\n" +
+    "∫[" + L + " to " + U + "] f(x) dx\n" +
+    "= F(" + U + ") − F(" + L + ")\n" +
+    "= " + numberText(definite);
+
+  result.classList.add("show");
+}
+
+/* QUIZ DATA */
+
+const questions = [
+  {
+    q:"What is integration commonly described as?",
+    options:[
+      "The reverse process of differentiation",
+      "Matrix multiplication",
+      "A trigonometric identity",
+      "A probability rule"
+    ],
+    answer:0,
+    explanation:"Integration is commonly described as the reverse process of differentiation."
+  },
+  {
+    q:"What is ∫ x² dx?",
+    options:[
+      "2x",
+      "x³/3 + C",
+      "x²/2 + C",
+      "3x² + C"
+    ],
+    answer:1,
+    explanation:"The power rule gives x³/3 + C."
+  },
+  {
+    q:"What is the constant of integration?",
+    options:[
+      "A variable",
+      "An arbitrary constant",
+      "Always zero",
+      "The upper limit"
+    ],
+    answer:1,
+    explanation:"An arbitrary constant is added because constants differentiate to zero."
+  },
+  {
+    q:"Which formula represents integration by parts?",
+    options:[
+      "∫u dv = uv − ∫v du",
+      "∫u dv = u + v",
+      "∫u dv = uv + C",
+      "∫u dv = u/v"
+    ],
+    answer:0,
+    explanation:"Integration by parts follows ∫u dv = uv − ∫v du."
+  },
+  {
+    q:"What is ∫ cos x dx?",
+    options:["−sin x + C","cos x + C","sin x + C","tan x + C"],
+    answer:2,
+    explanation:"The integral of cos x is sin x + C."
+  },
+  {
+    q:"What does a definite integral produce?",
+    options:[
+      "Always a function",
+      "A numerical value when it exists",
+      "A matrix",
+      "An arbitrary constant"
+    ],
+    answer:1,
+    explanation:"A definite integral evaluates to a numerical value."
+  },
+  {
+    q:"Which method is useful for integrating a rational function?",
+    options:[
+      "Matrix inversion",
+      "Partial fractions",
+      "Vector addition",
+      "Differentiation only"
+    ],
+    answer:1,
+    explanation:"Partial fraction decomposition can simplify rational integrals."
+  },
+  {
+    q:"What is the integral of eˣ?",
+    options:["xeˣ + C","eˣ + C","ln x + C","eˣ/x + C"],
+    answer:1,
+    explanation:"The integral of eˣ is eˣ + C."
+  },
+  {
+    q:"What does integrating velocity with respect to time give?",
+    options:["Acceleration","Displacement change","Force","Mass"],
+    answer:1,
+    explanation:"The time integral of velocity gives displacement change."
+  },
+  {
+    q:"What is ∫ₐᵃ f(x) dx?",
+    options:["1","f(a)","0","Infinity"],
+    answer:2,
+    explanation:"A definite integral with identical limits is zero."
+  }
+];
+
+const quizContainer = document.getElementById("quizContainer");
+
+questions.forEach((q,i) => {
+  const article = document.createElement("div");
+  article.className = "quiz-question";
+
+  const title = document.createElement("p");
+  title.textContent = `${i+1}. ${q.q}`;
+  article.appendChild(title);
+
+  q.options.forEach((option,j) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "question" + i;
+    radio.value = j;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    article.appendChild(label);
+  });
+
+  quizContainer.appendChild(article);
+});
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (Number(selected.value) === q.answer) {
+      score++;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  const output = document.getElementById("quizOutput");
+
+  output.textContent =
+    "YOUR SCORE: " + score + " / " + questions.length + "\n" +
+    "UNANSWERED: " + unanswered + "\n\n" +
+    (score === questions.length
+      ? "Excellent! You have mastered the fundamentals of integration."
+      : "Review the explanations below and strengthen your understanding.");
+
+  result.classList.add("show");
+
+  document.querySelectorAll(".quiz-question").forEach((card,i) => {
+    const old = card.querySelector(".quiz-feedback");
+    if (old) old.remove();
+
+    const selected = card.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+
+    if (!selected) {
+      feedback.textContent =
+        "Not answered. " + questions[i].explanation;
+    } else if (Number(selected.value) === questions[i].answer) {
+      feedback.textContent =
+        "Correct. " + questions[i].explanation;
+    } else {
+      feedback.textContent =
+        "Incorrect. Correct answer: " +
+        questions[i].options[questions[i].answer] +
+        ". " + questions[i].explanation;
+    }
+
+    card.appendChild(feedback);
+  });
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* LEARNING PROGRESS */
+
+const sidebarLinks = document.querySelectorAll(".unit-sidebar a");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+function updateProgress() {
+  let completed = 0;
+
+  sidebarLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (!section) return;
+
+    if (section.getBoundingClientRect().bottom < window.innerHeight * 0.65) {
+      completed++;
+    }
+  });
+
+  const percentage = Math.round(
+    completed / sidebarLinks.length * 100
+  );
+
+  progressBar.style.width = percentage + "%";
+  progressText.textContent = percentage + "% explored";
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+updateProgress();
+</script>
+
+</body>
+</html>
