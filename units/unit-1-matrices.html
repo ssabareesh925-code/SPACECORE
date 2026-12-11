@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070912">
+<title>Unit I — Matrices | SPACECORE</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.unit-hero {
+  padding:85px 8%;
+  background:radial-gradient(ellipse at 80% 30%,rgba(105,169,255,.17),transparent 45%),#080c19;
+  border-bottom:1px solid var(--border);
+}
+.unit-hero h1 {
+  font:700 clamp(48px,7vw,82px) var(--display);
+  letter-spacing:-3px;
+  line-height:1.1;
+}
+.unit-hero h1 span {color:var(--cyan)}
+.unit-hero p:not(.eyebrow) {
+  color:var(--muted);
+  max-width:680px;
+  margin-top:20px;
+  font-size:14px;
+}
+.unit-layout {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:45px;
+  padding:55px 8% 100px;
+  align-items:start;
+}
+.unit-sidebar {
+  position:sticky;
+  top:100px;
+  padding:22px;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.unit-sidebar h3 {
+  font:600 15px var(--display);
+  margin-bottom:17px;
+}
+.unit-sidebar a {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 8px;
+  border-left:2px solid transparent;
+}
+.unit-sidebar a:hover {
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
+.lesson {margin-bottom:65px;scroll-margin-top:100px}
+.lesson-label {
+  color:var(--cyan);
+  font:11px var(--mono);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+.lesson h2 {
+  font:600 clamp(26px,3.5vw,36px) var(--display);
+  margin-bottom:20px;
+}
+.lesson h3 {
+  font:600 19px var(--display);
+  margin:27px 0 12px;
+}
+.lesson p,.lesson li {
+  color:#a8b2c9;
+  font-size:13px;
+  line-height:2;
+}
+.lesson ul,.lesson ol {padding-left:22px;margin:12px 0}
+.math-box {
+  padding:22px;
+  margin:20px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-left:3px solid var(--cyan);
+  border-radius:5px;
+  overflow-x:auto;
+}
+.math-box strong {
+  display:block;
+  color:var(--cyan);
+  font:12px var(--mono);
+  margin-bottom:12px;
+}
+.equation {
+  color:#f0f3ff;
+  font:17px var(--mono);
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.note {
+  padding:17px;
+  margin:20px 0;
+  background:rgba(154,123,255,.07);
+  border:1px solid rgba(154,123,255,.25);
+  border-radius:5px;
+}
+.note p {color:#c3b9ff}
+.example {
+  padding:25px;
+  margin:22px 0;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.example-tag {
+  color:var(--cyan);
+  font:10px var(--mono);
+  letter-spacing:2px;
+}
+.example h3 {margin:12px 0}
+.step {
+  padding:13px 16px;
+  margin:12px 0;
+  background:#0b1120;
+  border-left:2px solid var(--blue);
+}
+.step strong {
+  color:var(--cyan);
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+.step p {font-family:var(--mono);font-size:12px}
+.matrix-table {
+  border-collapse:collapse;
+  margin:16px 0;
+  color:var(--white);
+  font:13px var(--mono);
+}
+.matrix-table td {
+  border:1px solid #40516e;
+  padding:12px 19px;
+  text-align:center;
+}
+.concept-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+.concept {
+  padding:20px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+.concept h3 {margin:0 0 8px;color:var(--cyan);font-size:16px}
+.concept p {font-size:12px}
+.tool-panel {
+  padding:25px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:20px;
+}
+.tool-panel label {
+  display:block;
+  color:#bdc8dc;
+  font-size:12px;
+  margin:13px 0 7px;
+}
+.tool-panel input,.tool-panel select {
+  width:100%;
+  padding:12px;
+  background:#080d1a;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  outline:none;
+}
+.tool-panel input:focus {border-color:var(--cyan)}
+.action-btn {
+  border:0;
+  padding:13px 20px;
+  margin-top:16px;
+  width:100%;
+  color:#07101b;
+  background:linear-gradient(100deg,var(--cyan),var(--blue));
+  border-radius:5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.tool-result {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  background:#0a1821;
+  border:1px solid rgba(97,225,237,.3);
+  border-radius:5px;
+}
+.tool-result.show {display:block}
+.tool-result p {color:var(--cyan);font-family:var(--mono);white-space:pre-wrap}
+.quiz-question {
+  padding:22px;
+  margin:16px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.quiz-question p {color:white;margin-bottom:12px}
+.quiz-question label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:8px 0;
+  cursor:pointer;
+}
+.quiz-question input {accent-color:var(--cyan);margin-right:8px}
+.quiz-feedback {
+  color:var(--cyan);
+  font-size:12px;
+  margin-top:10px;
+}
+.lesson-progress {
+  height:5px;
+  background:#1a2438;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:15px;
+}
+.lesson-progress div {
+  height:100%;
+  width:0;
+  background:var(--cyan);
+  transition:.3s;
+}
+.unit-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:30px;
+  border-top:1px solid var(--border);
+}
+.unit-navigation a {
+  color:var(--cyan);
+  font-size:12px;
+}
+@media(max-width:850px) {
+  .unit-layout {grid-template-columns:1fr}
+  .unit-sidebar {position:relative;top:auto}
+  .unit-sidebar nav {display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px) {
+  .concept-grid {grid-template-columns:1fr}
+  .math-box,.example {padding:16px}
+  .equation {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#mathematics">Mathematics</a>
+    <a href="../labs.html">Space Labs</a>
+    <a href="../team.html">Our Team</a>
+  </nav>
+</header>
+
+<section class="unit-hero">
+  <p class="eyebrow">ACADEMIC ARCHIVE / U23MA102 / UNIT 01</p>
+  <h1>THE SCIENCE OF<br><span>MATRICES.</span></h1>
+  <p>
+    Explore the mathematical structures that organise data,
+    represent transformations and solve systems of equations.
+    Discover how matrix mathematics connects with engineering
+    computation and space science.
+  </p>
+  <p style="font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:25px">
+    UNIT 01 · CALCULUS FOR ENGINEERS · 2026
+  </p>
+</section>
+
+<div class="unit-layout">
+
+<aside class="unit-sidebar">
+  <h3>UNIT CONTENTS</h3>
+  <nav>
+    <a href="#introduction">01. Introduction</a>
+    <a href="#types">02. Types of Matrices</a>
+    <a href="#operations">03. Operations</a>
+    <a href="#determinants">04. Determinants</a>
+    <a href="#inverse">05. Inverse Matrices</a>
+    <a href="#rank">06. Rank</a>
+    <a href="#equations">07. Linear Equations</a>
+    <a href="#applications">08. Applications</a>
+    <a href="#calculator">09. Matrix Lab</a>
+    <a href="#quiz">10. Practice Quiz</a>
+  </nav>
+  <div class="lesson-progress"><div id="progressBar"></div></div>
+  <p id="progressText" style="font-size:10px;color:var(--muted);margin-top:8px">0% explored</p>
+</aside>
+
+<main>
+
+<!-- 01 INTRODUCTION -->
+
+<section class="lesson" id="introduction">
+  <p class="lesson-label">SECTION 01 / FUNDAMENTALS</p>
+  <h2>Introduction to Matrices</h2>
+
+  <p>
+    A matrix is a rectangular arrangement of numbers, symbols or
+    mathematical expressions organised into rows and columns.
+    Matrices provide a compact way to represent and manipulate
+    collections of mathematical information.
+  </p>
+
+  <div class="math-box">
+    <strong>GENERAL MATRIX REPRESENTATION</strong>
+    <div class="equation">
+      A = [aᵢⱼ]ₘₓₙ
+    </div>
+    <p>Where m represents the number of rows and n represents the number of columns.</p>
+  </div>
+
+  <p>Consider the following matrix:</p>
+
+  <div class="math-box">
+    <strong>EXAMPLE MATRIX</strong>
+    <div class="equation">
+      A = [ 2 &nbsp; 4 &nbsp; 6 ]<br>
+      &nbsp;&nbsp;&nbsp;[ 1 &nbsp; 3 &nbsp; 5 ]
+    </div>
+    <p>It contains 2 rows and 3 columns. Its order is 2 × 3.</p>
+  </div>
+
+  <h3>Elements of a Matrix</h3>
+  <p>
+    Each individual entry of a matrix is called an element.
+    The notation aᵢⱼ represents the element located in the
+    ith row and jth column.
+  </p>
+
+  <div class="note">
+    <p><strong>Important:</strong> The order of a matrix is always written as rows × columns, not columns × rows.</p>
+  </div>
+
+  <h3>Equality of Matrices</h3>
+  <p>
+    Two matrices A and B are equal if they have the same order
+    and their corresponding elements are equal.
+  </p>
+
+  <div class="math-box">
+    <strong>CONDITION</strong>
+    <div class="equation">A = B ⇔ aᵢⱼ = bᵢⱼ</div>
+  </div>
+</section>
+
+<!-- 02 TYPES -->
+
+<section class="lesson" id="types">
+  <p class="lesson-label">SECTION 02 / CLASSIFICATION</p>
+  <h2>Types of Matrices</h2>
+
+  <p>Matrices are classified according to their structure, dimensions and element properties.</p>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Row Matrix</h3>
+      <p>A matrix containing exactly one row.</p>
+      <div class="equation">A = [1  2  3]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Column Matrix</h3>
+      <p>A matrix containing exactly one column.</p>
+      <div class="equation">A = [1]<br>&nbsp;&nbsp;&nbsp;[2]<br>&nbsp;&nbsp;&nbsp;[3]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Rectangular Matrix</h3>
+      <p>Number of rows and columns are unequal.</p>
+      <div class="equation">2 × 3</div>
+    </div>
+
+    <div class="concept">
+      <h3>Square Matrix</h3>
+      <p>Number of rows equals number of columns.</p>
+      <div class="equation">3 × 3</div>
+    </div>
+
+    <div class="concept">
+      <h3>Zero Matrix</h3>
+      <p>Every element is zero.</p>
+      <div class="equation">[0  0]<br>[0  0]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Diagonal Matrix</h3>
+      <p>All elements outside the principal diagonal are zero.</p>
+      <div class="equation">[2  0]<br>[0  5]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Scalar Matrix</h3>
+      <p>A diagonal matrix whose diagonal elements are equal.</p>
+      <div class="equation">[4  0]<br>[0  4]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Identity Matrix</h3>
+      <p>A square matrix with ones on the principal diagonal and zeros elsewhere.</p>
+      <div class="equation">I = [1  0]<br>&nbsp;&nbsp;&nbsp;[0  1]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Upper Triangular</h3>
+      <p>All elements below the principal diagonal are zero.</p>
+      <div class="equation">[1  2]<br>[0  3]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Lower Triangular</h3>
+      <p>All elements above the principal diagonal are zero.</p>
+      <div class="equation">[1  0]<br>[2  3]</div>
+    </div>
+
+    <div class="concept">
+      <h3>Symmetric Matrix</h3>
+      <p>A square matrix equal to its transpose.</p>
+      <div class="equation">Aᵀ = A</div>
+    </div>
+
+    <div class="concept">
+      <h3>Skew-Symmetric Matrix</h3>
+      <p>A square matrix whose transpose is its negative.</p>
+      <div class="equation">Aᵀ = −A</div>
+    </div>
+  </div>
+
+  <h3>Transpose of a Matrix</h3>
+  <p>
+    The transpose of a matrix is obtained by interchanging
+    its rows and columns. It is denoted by Aᵀ.
+  </p>
+
+  <div class="math-box">
+    <strong>EXAMPLE</strong>
+    <div class="equation">
+      A = [1  2  3]<br>
+      &nbsp;&nbsp;&nbsp;[4  5  6]<br><br>
+      Aᵀ = [1  4]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2  5]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3  6]
+    </div>
+  </div>
+</section>
+
+<!-- 03 OPERATIONS -->
+
+<section class="lesson" id="operations">
+  <p class="lesson-label">SECTION 03 / COMPUTATION</p>
+  <h2>Matrix Operations</h2>
+
+  <h3>1. Matrix Addition</h3>
+  <p>
+    Two matrices can be added only when they have the same order.
+    Corresponding elements are added.
+  </p>
+
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      A + B = [aᵢⱼ + bᵢⱼ]
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 01</span>
+    <h3>Add the following matrices.</h3>
+    <div class="equation">
+      A = [1  2] &nbsp;&nbsp; B = [5  6]<br>
+      &nbsp;&nbsp;&nbsp;[3  4] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[7  8]
+    </div>
+    <div class="step">
+      <strong>STEP 1</strong>
+      <p>Add corresponding first-row elements: 1 + 5 = 6, 2 + 6 = 8.</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2</strong>
+      <p>Add corresponding second-row elements: 3 + 7 = 10, 4 + 8 = 12.</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">A + B = [6 &nbsp; 8]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[10 12]</div>
+    </div>
+  </div>
+
+  <h3>2. Matrix Subtraction</h3>
+  <p>Corresponding elements are subtracted when both matrices have the same order.</p>
+  <div class="math-box">
+    <div class="equation">A − B = [aᵢⱼ − bᵢⱼ]</div>
+  </div>
+
+  <h3>3. Scalar Multiplication</h3>
+  <p>Every element of a matrix is multiplied by a constant scalar k.</p>
+  <div class="math-box">
+    <div class="equation">kA = [kaᵢⱼ]</div>
+  </div>
+
+  <h3>4. Matrix Multiplication</h3>
+  <p>
+    Matrix multiplication is possible when the number of columns
+    in the first matrix equals the number of rows in the second matrix.
+  </p>
+
+  <div class="math-box">
+    <strong>ORDER RULE</strong>
+    <div class="equation">
+      (m × n) × (n × p) = (m × p)
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 02</span>
+    <h3>Multiply A and B.</h3>
+    <div class="equation">
+      A = [1  2] &nbsp;&nbsp; B = [5  6]<br>
+      &nbsp;&nbsp;&nbsp;[3  4] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[7  8]
+    </div>
+
+    <div class="step">
+      <strong>STEP 1 — FIRST ROW, FIRST COLUMN</strong>
+      <p>(1 × 5) + (2 × 7) = 19</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — FIRST ROW, SECOND COLUMN</strong>
+      <p>(1 × 6) + (2 × 8) = 22</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — SECOND ROW, FIRST COLUMN</strong>
+      <p>(3 × 5) + (4 × 7) = 43</p>
+    </div>
+    <div class="step">
+      <strong>STEP 4 — SECOND ROW, SECOND COLUMN</strong>
+      <p>(3 × 6) + (4 × 8) = 50</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">AB = [19  22]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[43  50]</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>Important property:</strong> Matrix multiplication is generally not commutative. AB is not necessarily equal to BA.</p>
+  </div>
+</section>
+
+<!-- 04 DETERMINANTS -->
+
+<section class="lesson" id="determinants">
+  <p class="lesson-label">SECTION 04 / DETERMINANTS</p>
+  <h2>Determinants</h2>
+
+  <p>
+    A determinant is a scalar value associated with a square matrix.
+    It provides information about the matrix, including whether
+    it is invertible.
+  </p>
+
+  <h3>Determinant of a 2 × 2 Matrix</h3>
+
+  <div class="math-box">
+    <strong>GENERAL FORMULA</strong>
+    <div class="equation">
+      A = [a  b]<br>
+      &nbsp;&nbsp;&nbsp;[c  d]<br><br>
+      |A| = ad − bc
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 03</span>
+    <h3>Find the determinant.</h3>
+    <div class="equation">
+      A = [3  2]<br>
+      &nbsp;&nbsp;&nbsp;[1  4]
+    </div>
+    <div class="step">
+      <strong>STEP 1</strong>
+      <p>|A| = (3 × 4) − (2 × 1)</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2</strong>
+      <p>|A| = 12 − 2</p>
+    </div>
+    <div class="math-box">
+      <strong>ANSWER</strong>
+      <div class="equation">|A| = 10</div>
+    </div>
+  </div>
+
+  <h3>Determinant of a 3 × 3 Matrix</h3>
+
+  <div class="math-box">
+    <strong>EXPANSION ALONG FIRST ROW</strong>
+    <div class="equation">
+      |A| = a(ei − fh)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;− b(di − fg)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;+ c(dh − eg)
+    </div>
+  </div>
+
+  <p>
+    For a 3 × 3 matrix, determinant expansion can be carried
+    out using cofactors along a selected row or column.
+  </p>
+
+  <h3>Important Properties</h3>
+  <ul>
+    <li>Interchanging two rows changes the sign of the determinant.</li>
+    <li>If two rows are identical, the determinant is zero.</li>
+    <li>The determinant of a triangular matrix is the product of its diagonal elements.</li>
+    <li>|Aᵀ| = |A|.</li>
+    <li>|AB| = |A||B|.</li>
+    <li>A square matrix is invertible when its determinant is nonzero.</li>
+  </ul>
+</section>
+
+<!-- 05 INVERSE -->
+
+<section class="lesson" id="inverse">
+  <p class="lesson-label">SECTION 05 / MATRIX INVERSE</p>
+  <h2>Inverse of a Matrix</h2>
+
+  <p>
+    The inverse of a square matrix A is a matrix A⁻¹ such that
+    their product is the identity matrix.
+  </p>
+
+  <div class="math-box">
+    <strong>DEFINITION</strong>
+    <div class="equation">AA⁻¹ = A⁻¹A = I</div>
+  </div>
+
+  <h3>Inverse of a 2 × 2 Matrix</h3>
+
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      A = [a  b]<br>
+      &nbsp;&nbsp;&nbsp;[c  d]<br><br>
+      A⁻¹ = 1/(ad − bc) × [d  −b]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[−c  a]
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 04</span>
+    <h3>Find the inverse of the matrix.</h3>
+    <div class="equation">
+      A = [3  2]<br>
+      &nbsp;&nbsp;&nbsp;[1  4]
+    </div>
+    <div class="step">
+      <strong>STEP 1 — FIND DETERMINANT</strong>
+      <p>|A| = (3 × 4) − (2 × 1) = 10</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — INTERCHANGE DIAGONAL ELEMENTS</strong>
+      <p>[4  2]</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — CHANGE SIGNS OF OTHER ELEMENTS</strong>
+      <p>[4  −2]<br>[-1  3]</p>
+    </div>
+    <div class="step">
+      <strong>STEP 4 — DIVIDE BY DETERMINANT</strong>
+      <p>A⁻¹ = 1/10 [4  −2; −1  3]</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">
+        A⁻¹ = [0.4  −0.2]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[−0.1  0.3]
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>A matrix with determinant zero is called singular and does not possess an ordinary inverse.</p>
+  </div>
+</section>
+
+<!-- 06 RANK -->
+
+<section class="lesson" id="rank">
+  <p class="lesson-label">SECTION 06 / LINEAR ALGEBRA</p>
+  <h2>Rank of a Matrix</h2>
+
+  <p>
+    The rank of a matrix is the maximum number of linearly
+    independent rows or columns. It is also equal to the
+    number of pivots in a row-echelon form.
+  </p>
+
+  <div class="math-box">
+    <strong>NOTATION</strong>
+    <div class="equation">Rank(A) = r(A)</div>
+  </div>
+
+  <h3>Elementary Row Operations</h3>
+  <ul>
+    <li>Interchange any two rows.</li>
+    <li>Multiply a row by a non-zero constant.</li>
+    <li>Add a multiple of one row to another row.</li>
+  </ul>
+
+  <h3>Row Echelon Form</h3>
+  <p>
+    A matrix is in row-echelon form when all zero rows are at
+    the bottom, each leading non-zero entry is to the right
+    of the leading entry in the preceding row, and all entries
+    below each leading entry are zero.
+  </p>
+
+  <div class="example">
+    <span class="example-tag">ILLUSTRATION</span>
+    <div class="equation">
+      [1  2  3]<br>
+      [0  1  4]<br>
+      [0  0  0]
+    </div>
+    <p>The matrix has two non-zero pivot rows. Its rank is 2.</p>
+  </div>
+
+  <h3>Important Result</h3>
+  <p>For an m × n matrix:</p>
+  <div class="math-box">
+    <div class="equation">0 ≤ rank(A) ≤ min(m,n)</div>
+  </div>
+</section>
+
+<!-- 07 EQUATIONS -->
+
+<section class="lesson" id="equations">
+  <p class="lesson-label">SECTION 07 / SYSTEMS</p>
+  <h2>Systems of Linear Equations</h2>
+
+  <p>
+    A system of linear equations consists of two or more linear
+    equations involving common unknown variables.
+    Such systems can be expressed using matrix notation.
+  </p>
+
+  <div class="math-box">
+    <strong>MATRIX FORM</strong>
+    <div class="equation">AX = B</div>
+    <p>A represents the coefficient matrix, X the unknown vector and B the constant vector.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 05</span>
+    <h3>Solve the equations.</h3>
+    <div class="equation">
+      x + y = 5<br>
+      2x + y = 8
+    </div>
+    <div class="step">
+      <strong>STEP 1 — SUBTRACT FIRST EQUATION FROM SECOND</strong>
+      <p>(2x + y) − (x + y) = 8 − 5</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — SIMPLIFY</strong>
+      <p>x = 3</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — SUBSTITUTE</strong>
+      <p>3 + y = 5</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">x = 3, y = 2</div>
+    </div>
+  </div>
+
+  <h3>Consistency of Linear Systems</h3>
+  <p>
+    For AX = B, where A has n unknowns, the Rouché–Capelli
+    theorem gives the following conditions:
+  </p>
+
+  <div class="math-box">
+    <strong>CONSISTENCY CONDITIONS</strong>
+    <div class="equation">rank(A) = rank([A|B])</div>
+    <p>If this equality holds, the system is consistent.</p>
+    <p>If the common rank equals n, the solution is unique.</p>
+    <p>If the common rank is less than n, there are infinitely many solutions.</p>
+    <p>If the ranks differ, the system is inconsistent.</p>
+  </div>
+</section>
+
+<!-- 08 APPLICATIONS -->
+
+<section class="lesson" id="applications">
+  <p class="lesson-label">SECTION 08 / ENGINEERING APPLICATIONS</p>
+  <h2>Matrices Beyond the Classroom</h2>
+
+  <p>
+    Matrix mathematics is widely used in engineering,
+    computer science, scientific computing and physics.
+    The following are illustrative connections to space science.
+  </p>
+
+  <h3>1. Coordinate Transformations</h3>
+  <p>
+    Matrices can rotate or transform coordinates between
+    reference frames. This is useful when representing the
+    orientation of objects in two-dimensional and three-dimensional space.
+  </p>
+
+  <div class="math-box">
+    <strong>2D ROTATION MATRIX</strong>
+    <div class="equation">
+      R(θ) = [cos θ  −sin θ]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[sin θ   cos θ]
+    </div>
+  </div>
+
+  <h3>2. Scientific Data Representation</h3>
+  <p>
+    Measurements from sensors can be organised in matrix form
+    for numerical analysis, comparison and computation.
+  </p>
+
+  <h3>3. Computer Graphics</h3>
+  <p>
+    Three-dimensional rendering systems use matrices for
+    translation, rotation, scaling and projection.
+  </p>
+
+  <h3>4. Engineering Simulation</h3>
+  <p>
+    Systems of linear equations and matrix operations are
+    important in numerical models, structural analysis
+    and computational engineering.
+  </p>
+
+  <div class="note">
+    <p>Matrix methods support engineering computations, but a complete orbital or gravitational model also requires the relevant physical equations and assumptions.</p>
+  </div>
+</section>
+
+<!-- 09 CALCULATOR -->
+
+<section class="lesson" id="calculator">
+  <p class="lesson-label">SECTION 09 / INTERACTIVE EXPERIMENT</p>
+  <h2>Matrix Calculation Lab</h2>
+
+  <p>
+    Experiment with two 2 × 2 matrices.
+    Calculate their sum, difference, product and determinant.
+  </p>
+
+  <div class="tool-panel">
+    <h3>Matrix A</h3>
+    <div class="concept-grid">
+      <input id="a11" type="number" value="1" aria-label="A row 1 column 1">
+      <input id="a12" type="number" value="2" aria-label="A row 1 column 2">
+      <input id="a21" type="number" value="3" aria-label="A row 2 column 1">
+      <input id="a22" type="number" value="4" aria-label="A row 2 column 2">
+    </div>
+
+    <h3>Matrix B</h3>
+    <div class="concept-grid">
+      <input id="b11" type="number" value="5" aria-label="B row 1 column 1">
+      <input id="b12" type="number" value="6" aria-label="B row 1 column 2">
+      <input id="b21" type="number" value="7" aria-label="B row 2 column 1">
+      <input id="b22" type="number" value="8" aria-label="B row 2 column 2">
+    </div>
+
+    <label for="matrixOperation">Select operation</label>
+    <select id="matrixOperation">
+      <option value="add">Addition (A + B)</option>
+      <option value="subtract">Subtraction (A − B)</option>
+      <option value="multiply">Multiplication (AB)</option>
+      <option value="detA">Determinant of A</option>
+      <option value="detB">Determinant of B</option>
+      <option value="inverseA">Inverse of A</option>
+      <option value="inverseB">Inverse of B</option>
+      <option value="transposeA">Transpose of A</option>
+      <option value="transposeB">Transpose of B</option>
+    </select>
+
+    <button class="action-btn" onclick="calculateMatrix()">EXECUTE MATRIX OPERATION ↗</button>
+
+    <div class="tool-result" id="matrixResult" aria-live="polite">
+      <p id="matrixOutput"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 QUIZ -->
+
+<section class="lesson" id="quiz">
+  <p class="lesson-label">SECTION 10 / KNOWLEDGE ASSESSMENT</p>
+  <h2>Unit I Practice Quiz</h2>
+  <p>Test your understanding of the fundamental matrix concepts.</p>
+
+  <div id="quizContainer"></div>
+
+  <button class="action-btn" onclick="submitQuiz()">SUBMIT ANSWERS ↗</button>
+
+  <div class="tool-result" id="quizResult" aria-live="polite">
+    <p id="quizOutput"></p>
+  </div>
+</section>
+
+<div class="unit-navigation">
+  <a href="../index.html#mathematics">← All Units</a>
+  <a href="unit-2-differential-calculus.html">Next: Unit II →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <p>Exploring the universe through the power of mathematics.</p>
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+
+<script>
+/* MATRIX CALCULATOR */
+
+function getMatrix(prefix) {
+  const ids = prefix === "a"
+    ? ["a11","a12","a21","a22"]
+    : ["b11","b12","b21","b22"];
+
+  return ids.map(id => {
+    const value = Number(document.getElementById(id).value);
+    if (!Number.isFinite(value)) throw new Error("Enter valid matrix elements.");
+    return value;
+  });
+}
+
+function formatMatrix(values) {
+  return `[ ${values[0]}   ${values[1]} ]\n[ ${values[2]}   ${values[3]} ]`;
+}
+
+function calculateMatrix() {
+  const output = document.getElementById("matrixOutput");
+  const result = document.getElementById("matrixResult");
+
+  try {
+    const a = getMatrix("a");
+    const b = getMatrix("b");
+    const operation = document.getElementById("matrixOperation").value;
+
+    const detA = a[0]*a[3] - a[1]*a[2];
+    const detB = b[0]*b[3] - b[1]*b[2];
+
+    let answer = "";
+
+    if (operation === "add") {
+      answer = "A + B\n" + formatMatrix(a.map((v,i)=>v+b[i]));
+    }
+
+    if (operation === "subtract") {
+      answer = "A - B\n" + formatMatrix(a.map((v,i)=>v-b[i]));
+    }
+
+    if (operation === "multiply") {
+      answer = "AB\n" + formatMatrix([
+        a[0]*b[0]+a[1]*b[2],
+        a[0]*b[1]+a[1]*b[3],
+        a[2]*b[0]+a[3]*b[2],
+        a[2]*b[1]+a[3]*b[3]
+      ]);
+    }
+
+    if (operation === "detA") answer = "Determinant of A = " + detA;
+    if (operation === "detB") answer = "Determinant of B = " + detB;
+
+    if (operation === "inverseA" || operation === "inverseB") {
+      const m = operation === "inverseA" ? a : b;
+      const d = operation === "inverseA" ? detA : detB;
+
+      if (d === 0) throw new Error("This matrix is singular. Its inverse does not exist.");
+
+      answer = "Inverse Matrix\n" + formatMatrix([
+        m[3]/d,-m[1]/d,-m[2]/d,m[0]/d
+      ]);
+    }
+
+    if (operation === "transposeA" || operation === "transposeB") {
+      const m = operation === "transposeA" ? a : b;
+      answer = "Transpose\n" + formatMatrix([
+        m[0],m[2],m[1],m[3]
+      ]);
+    }
+
+    output.textContent = answer;
+    result.classList.add("show");
+
+  } catch(error) {
+    output.textContent = error.message;
+    result.classList.add("show");
+  }
+}
+
+/* QUIZ SYSTEM */
+
+const questions = [
+  {
+    q:"What is the order of a matrix containing 3 rows and 4 columns?",
+    options:["4 × 3","3 × 4","3 × 3","4 × 4"],
+    answer:1,
+    explanation:"Order is always rows × columns."
+  },
+  {
+    q:"Which matrix has ones on its principal diagonal and zeros elsewhere?",
+    options:["Zero matrix","Scalar matrix","Identity matrix","Row matrix"],
+    answer:2,
+    explanation:"An identity matrix contains diagonal ones and all other entries zero."
+  },
+  {
+    q:"What is the determinant of [2  3; 1  4]?",
+    options:["5","8","11","3"],
+    answer:0,
+    explanation:"Determinant = (2 × 4) − (3 × 1) = 5."
+  },
+  {
+    q:"When does an ordinary inverse of a square matrix exist?",
+    options:["When determinant is zero","When determinant is non-zero","When all entries are zero","Always"],
+    answer:1,
+    explanation:"A square matrix is invertible when its determinant is non-zero."
+  },
+  {
+    q:"What is the transpose of a matrix?",
+    options:["Interchanging rows and columns","Adding all entries","Changing all signs","Finding its determinant"],
+    answer:0,
+    explanation:"Transpose interchanges rows and columns."
+  },
+  {
+    q:"What is the maximum possible rank of a 3 × 4 matrix?",
+    options:["7","4","3","12"],
+    answer:2,
+    explanation:"Maximum rank is min(3,4) = 3."
+  },
+  {
+    q:"Is matrix multiplication generally commutative?",
+    options:["Yes, always","No, not generally","Only for rectangular matrices","Never defined"],
+    answer:1,
+    explanation:"AB is not necessarily equal to BA."
+  },
+  {
+    q:"What is the determinant of [1  2; 3  4]?",
+    options:["2","−2","10","−10"],
+    answer:1,
+    explanation:"(1 × 4) − (2 × 3) = −2."
+  }
+];
+
+const quizContainer = document.getElementById("quizContainer");
+
+questions.forEach((q,i) => {
+  const article = document.createElement("div");
+  article.className = "quiz-question";
+
+  const title = document.createElement("p");
+  title.textContent = `${i+1}. ${q.q}`;
+  article.appendChild(title);
+
+  q.options.forEach((option,j) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "question" + i;
+    radio.value = j;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    article.appendChild(label);
+  });
+
+  quizContainer.appendChild(article);
+});
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (Number(selected.value) === q.answer) {
+      score++;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  const output = document.getElementById("quizOutput");
+
+  output.textContent =
+    `YOUR SCORE: ${score} / ${questions.length}\n` +
+    `UNANSWERED: ${unanswered}\n\n` +
+    (score === questions.length
+      ? "Excellent! You have mastered these fundamentals."
+      : "Review the explanations below and strengthen your understanding.");
+
+  result.classList.add("show");
+
+  document.querySelectorAll(".quiz-question").forEach((card,i) => {
+    const old = card.querySelector(".quiz-feedback");
+    if (old) old.remove();
+
+    const selected = card.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+
+    if (!selected) {
+      feedback.textContent = "Not answered. " + questions[i].explanation;
+    } else if (Number(selected.value) === questions[i].answer) {
+      feedback.textContent = "Correct. " + questions[i].explanation;
+    } else {
+      feedback.textContent =
+        "Incorrect. Correct answer: " +
+        questions[i].options[questions[i].answer] +
+        ". " + questions[i].explanation;
+    }
+
+    card.appendChild(feedback);
+  });
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* LEARNING PROGRESS INDICATOR */
+
+const sidebarLinks = document.querySelectorAll(".unit-sidebar a");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+function updateProgress() {
+  let completed = 0;
+
+  sidebarLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (!section) return;
+
+    const rect = section.getBoundingClientRect();
+
+    if (rect.bottom < window.innerHeight * 0.65) {
+      completed++;
+    }
+  });
+
+  const percentage = Math.round(
+    completed / sidebarLinks.length * 100
+  );
+
+  progressBar.style.width = percentage + "%";
+  progressText.textContent = percentage + "% explored";
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+updateProgress();
+</script>
+
+</body>
+</html>
