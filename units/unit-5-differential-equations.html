@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <title>Unit V | Differential Equations — SPACECORE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root {
+      --space-bg: #070b16;
+      --space-panel: #101a2c;
+      --space-panel-2: #142139;
+      --space-gold: #e8bd69;
+      --space-text: #e9edf5;
+      --space-muted: #9ba9bd;
+      --space-border: rgba(232,189,105,.2);
+      --space-green: #75d6a5;
+      --space-red: #ff8b8b;
+    }
+
+    .unit5 {
+      color: var(--space-text);
+      line-height: 1.75;
+    }
+
+    .unit5 .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px 34px;
+      border: 1px solid var(--space-border);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(232,189,105,.16), transparent 30%),
+        linear-gradient(135deg, #111d34, #080e1d 70%);
+      margin-bottom: 28px;
+    }
+
+    .unit5 .eyebrow {
+      color: var(--space-gold);
+      letter-spacing: 3px;
+      font-size: .75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .unit5 .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      margin: 12px 0;
+      color: #fff;
+    }
+
+    .unit5 .hero p {
+      max-width: 720px;
+      color: var(--space-muted);
+    }
+
+    .unit5 .hero-equation {
+      margin-top: 25px;
+      color: var(--space-gold);
+      font-family: Georgia, serif;
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      letter-spacing: 2px;
+    }
+
+    .unit5 .section {
+      background: var(--space-panel);
+      border: 1px solid var(--space-border);
+      border-radius: 17px;
+      padding: 25px;
+      margin: 22px 0;
+    }
+
+    .unit5 h2 {
+      color: var(--space-gold);
+      margin: 0 0 15px;
+      font-size: 1.45rem;
+    }
+
+    .unit5 h3 {
+      color: #fff;
+      margin: 20px 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .unit5 p, .unit5 li {
+      color: var(--space-muted);
+    }
+
+    .unit5 strong {
+      color: #fff;
+    }
+
+    .unit5 .equation {
+      background: #080f1e;
+      border: 1px solid rgba(232,189,105,.22);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+      text-align: center;
+      color: var(--space-gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.16rem;
+      overflow-x: auto;
+    }
+
+    .unit5 .note {
+      border-left: 3px solid var(--space-gold);
+      background: rgba(232,189,105,.07);
+      padding: 13px 16px;
+      border-radius: 0 10px 10px 0;
+      color: var(--space-muted);
+      margin: 15px 0;
+    }
+
+    .unit5 .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .unit5 .mini-card {
+      padding: 17px;
+      background: var(--space-panel-2);
+      border: 1px solid var(--space-border);
+      border-radius: 13px;
+    }
+
+    .unit5 .mini-card h3 {
+      margin-top: 0;
+      color: var(--space-gold);
+    }
+
+    .unit5 .step {
+      padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px;
+      margin: 10px 0;
+      background: rgba(255,255,255,.025);
+    }
+
+    .unit5 .step b {
+      color: var(--space-gold);
+    }
+
+    .unit5 .solver label {
+      display: block;
+      color: var(--space-muted);
+      margin: 12px 0 5px;
+    }
+
+    .unit5 .solver input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--space-border);
+      background: #080f1e;
+      color: white;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .unit5 .action-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 19px;
+      margin-top: 15px;
+      background: var(--space-gold);
+      color: #101522;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .unit5 .action-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .unit5 .result {
+      display: none;
+      margin-top: 18px;
+      padding: 17px;
+      border-radius: 11px;
+      background: rgba(117,214,165,.08);
+      border: 1px solid rgba(117,214,165,.3);
+      color: var(--space-green);
+      overflow-wrap: anywhere;
+    }
+
+    .unit5 .quiz-question {
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .unit5 .quiz-question p {
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .unit5 .quiz-question label {
+      display: block;
+      margin: 8px 0;
+      color: var(--space-muted);
+      cursor: pointer;
+    }
+
+    .unit5 .quiz-question input {
+      accent-color: var(--space-gold);
+      margin-right: 8px;
+    }
+
+    .unit5 .quiz-feedback {
+      margin-top: 15px;
+      color: var(--space-gold);
+      font-weight: 700;
+    }
+
+    .unit5 .navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .unit5 .navigation a {
+      color: var(--space-gold);
+      text-decoration: none;
+      border: 1px solid var(--space-border);
+      padding: 11px 16px;
+      border-radius: 10px;
+    }
+
+    .unit5 .navigation a:hover {
+      background: rgba(232,189,105,.08);
+    }
+
+    .unit5 .progress-track {
+      height: 7px;
+      background: #253148;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .unit5 .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--space-gold);
+    }
+
+    @media (max-width: 650px) {
+      .unit5 .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .unit5 .hero {
+        padding: 30px 21px;
+      }
+      .unit5 .section {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="unit5">
+    <div class="hero">
+      <div class="eyebrow">SPACECORE / ACADEMIC MODULE 05</div>
+      <h1>Differential<br>Equations</h1>
+      <p>
+        Explore how mathematical equations describe changing systems,
+        from population growth and cooling processes to motion and
+        engineering dynamics.
+      </p>
+      <div class="hero-equation">dy/dx + Py = Q</div>
+      <p><strong>U23MA102 · Calculus for Engineers</strong></p>
+    </div>
+
+    <section class="section">
+      <h2>01. Introduction to Differential Equations</h2>
+      <p>
+        A differential equation is an equation involving an unknown
+        function and one or more of its derivatives. It describes
+        relationships between a quantity and its rate of change.
+      </p>
+      <div class="equation">
+        dy/dx = 3x²
+      </div>
+      <p>
+        This equation states that the rate of change of y with respect
+        to x is three times the square of x.
+      </p>
+      <h3>Why are they important?</h3>
+      <ul>
+        <li>Modelling the motion of mechanical systems.</li>
+        <li>Studying electrical circuits and changing currents.</li>
+        <li>Describing population growth and decay.</li>
+        <li>Analysing heat transfer and cooling.</li>
+        <li>Understanding dynamic engineering processes.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>02. Order and Degree</h2>
+      <h3>Order</h3>
+      <p>
+        The order of a differential equation is the order of the
+        highest derivative present in the equation.
+      </p>
+      <div class="equation">
+        d²y/dx² + 5dy/dx + 6y = 0
+      </div>
+      <p><strong>Order = 2</strong>, because the highest derivative is the second derivative.</p>
+
+      <h3>Degree</h3>
+      <p>
+        The degree is the power of the highest-order derivative after
+        the equation has been expressed as a polynomial in derivatives,
+        provided the equation is free from radicals and fractions
+        involving derivatives.
+      </p>
+      <div class="equation">
+        (d²y/dx²)³ + (dy/dx)² + y = 0
+      </div>
+      <p><strong>Order = 2; Degree = 3.</strong></p>
+      <div class="note">
+        The degree is not defined in the usual polynomial sense if
+        derivatives occur inside non-algebraic functions such as
+        sin(dy/dx).
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>03. Formation of Differential Equations</h2>
+      <p>
+        A differential equation can be formed by eliminating arbitrary
+        constants from a given family of curves or functions through
+        differentiation.
+      </p>
+
+      <h3>Example</h3>
+      <p>Given the family of curves:</p>
+      <div class="equation">y = mx + c</div>
+      <div class="step"><b>Step 1:</b> Differentiate with respect to x.</div>
+      <div class="equation">dy/dx = m</div>
+      <div class="step"><b>Step 2:</b> Differentiate again.</div>
+      <div class="equation">d²y/dx² = 0</div>
+      <p>
+        The resulting differential equation is:
+      </p>
+      <div class="equation">d²y/dx² = 0</div>
+      <p>
+        Both arbitrary constants m and c have been eliminated.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>04. First-Order, First-Degree Equations</h2>
+      <p>
+        A first-order, first-degree differential equation contains
+        the first derivative as its highest derivative, and that
+        derivative has degree one.
+      </p>
+      <div class="equation">
+        dy/dx = f(x,y)
+      </div>
+
+      <h3>Method A — Variable Separable</h3>
+      <p>
+        An equation is separable if it can be rearranged so that
+        terms involving y and dy are on one side, and terms involving
+        x and dx are on the other.
+      </p>
+      <div class="equation">
+        dy/dx = xy
+      </div>
+      <div class="step"><b>Step 1:</b> Separate the variables.</div>
+      <div class="equation">dy/y = x dx</div>
+      <div class="step"><b>Step 2:</b> Integrate both sides.</div>
+      <div class="equation">∫dy/y = ∫x dx</div>
+      <div class="step"><b>Step 3:</b> Simplify.</div>
+      <div class="equation">ln|y| = x²/2 + C</div>
+      <p>Therefore, the general solution is:</p>
+      <div class="equation">y = Ae<sup>x²/2</sup></div>
+      <p>
+        Here A is an arbitrary constant. The solution y = 0 is also
+        included when A = 0.
+      </p>
+
+      <h3>Method B — Homogeneous Equations</h3>
+      <p>
+        A first-order equation of the form
+        dy/dx = F(y/x) is homogeneous. It can be transformed using
+        the substitution:
+      </p>
+      <div class="equation">y = vx</div>
+      <p>Differentiate:</p>
+      <div class="equation">dy/dx = v + x(dv/dx)</div>
+      <p>
+        Substitute these expressions into the original equation.
+        The resulting equation may become separable in v and x.
+      </p>
+
+      <h3>Method C — Linear Differential Equations</h3>
+      <p>
+        A first-order linear differential equation has the standard
+        form:
+      </p>
+      <div class="equation">
+        dy/dx + Py = Q
+      </div>
+      <p>
+        Here P and Q are functions of x, or constants.
+      </p>
+      <p>The integrating factor (I.F.) is:</p>
+      <div class="equation">
+        I.F. = e<sup>∫P dx</sup>
+      </div>
+      <p>The general solution is:</p>
+      <div class="equation">
+        y × I.F. = ∫(Q × I.F.) dx + C
+      </div>
+
+      <h3>Solved Example</h3>
+      <div class="equation">
+        dy/dx + 2y = 4
+      </div>
+      <div class="step"><b>Step 1:</b> Identify P = 2 and Q = 4.</div>
+      <div class="step"><b>Step 2:</b> Calculate the integrating factor.</div>
+      <div class="equation">I.F. = e<sup>∫2 dx</sup> = e<sup>2x</sup></div>
+      <div class="step"><b>Step 3:</b> Apply the solution formula.</div>
+      <div class="equation">
+        ye<sup>2x</sup> = ∫4e<sup>2x</sup> dx + C
+      </div>
+      <div class="equation">
+        ye<sup>2x</sup> = 2e<sup>2x</sup> + C
+      </div>
+      <div class="step"><b>Step 4:</b> Divide by e²ˣ.</div>
+      <div class="equation">
+        y = 2 + Ce<sup>−2x</sup>
+      </div>
+      <p>This is the general solution.</p>
+    </section>
+
+    <section class="section">
+      <h2>05. Exact Differential Equations</h2>
+      <p>
+        A first-order equation written in the form
+      </p>
+      <div class="equation">
+        M(x,y) dx + N(x,y) dy = 0
+      </div>
+      <p>
+        is exact if it satisfies the condition:
+      </p>
+      <div class="equation">
+        ∂M/∂y = ∂N/∂x
+      </div>
+      <p>
+        If the condition is satisfied, there exists a function
+        F(x,y) such that:
+      </p>
+      <div class="equation">
+        dF = M dx + N dy
+      </div>
+      <p>The solution is:</p>
+      <div class="equation">F(x,y) = C</div>
+
+      <h3>Example</h3>
+      <div class="equation">
+        (2x + y)dx + (x + 2y)dy = 0
+      </div>
+      <p>Here M = 2x + y and N = x + 2y.</p>
+      <div class="equation">
+        ∂M/∂y = 1; &nbsp; ∂N/∂x = 1
+      </div>
+      <p>
+        Since both partial derivatives are equal, the equation is exact.
+      </p>
+      <p>Integrate M with respect to x:</p>
+      <div class="equation">F = x² + xy + g(y)</div>
+      <p>Differentiate with respect to y and compare with N:</p>
+      <div class="equation">
+        x + g'(y) = x + 2y
+      </div>
+      <div class="equation">
+        g(y) = y²
+      </div>
+      <p>Hence, the solution is:</p>
+      <div class="equation">x² + xy + y² = C</div>
+    </section>
+
+    <section class="section">
+      <h2>06. Engineering Applications</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Population Growth</h3>
+          <p>
+            The rate of population change is proportional to the
+            existing population.
+          </p>
+          <div class="equation">dP/dt = kP</div>
+          <p>Solution: P = P₀e<sup>kt</sup></p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Radioactive Decay</h3>
+          <p>
+            The rate of decay is proportional to the remaining
+            quantity of a radioactive substance.
+          </p>
+          <div class="equation">dN/dt = −kN</div>
+          <p>Solution: N = N₀e<sup>−kt</sup></p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Newton's Law of Cooling</h3>
+          <p>
+            The rate of temperature change is proportional to the
+            difference between object temperature and surrounding
+            temperature.
+          </p>
+          <div class="equation">
+            dT/dt = −k(T − Tₛ)
+          </div>
+          <p>
+            Solution: T − Tₛ = (T₀ − Tₛ)e<sup>−kt</sup>
+          </p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Electrical Circuits</h3>
+          <p>
+            Differential equations describe current and voltage
+            changes in electrical circuits.
+          </p>
+          <div class="equation">
+            L(di/dt) + Ri = V
+          </div>
+          <p>
+            This represents a series RL circuit with constant
+            applied voltage V.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solver">
+      <h2>07. Interactive Linear ODE Solver</h2>
+      <p>
+        Solve a first-order linear differential equation with
+        constant coefficients:
+      </p>
+      <div class="equation">
+        dy/dx + ay = b
+      </div>
+      <p>
+        Enter values for a, b and the initial condition y(0) = y₀.
+        The solver calculates the particular solution.
+      </p>
+
+      <label for="coefA">Coefficient a</label>
+      <input type="number" id="coefA" value="2" step="any">
+
+      <label for="coefB">Constant b</label>
+      <input type="number" id="coefB" value="4" step="any">
+
+      <label for="initialY">Initial value y(0)</label>
+      <input type="number" id="initialY" value="1" step="any">
+
+      <button class="action-btn" onclick="solveODE()">SOLVE EQUATION</button>
+
+      <div class="result" id="odeResult" aria-live="polite"></div>
+
+      <div class="note">
+        Formula for a ≠ 0:
+        y(x) = b/a + (y₀ − b/a)e<sup>−ax</sup>.
+        For a = 0, the equation becomes dy/dx = b.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>08. Unit V — Knowledge Check</h2>
+      <p>Choose the correct answer for each question.</p>
+
+      <form id="unitQuiz">
+        <div class="quiz-question">
+          <p>1. What is the order of d²y/dx² + dy/dx + y = 0?</p>
+          <label><input type="radio" name="q1" value="a"> First order</label>
+          <label><input type="radio" name="q1" value="b"> Second order</label>
+          <label><input type="radio" name="q1" value="c"> Third order</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. What is the integrating factor for dy/dx + 3y = 0?</p>
+          <label><input type="radio" name="q2" value="a"> eˣ</label>
+          <label><input type="radio" name="q2" value="b"> e³ˣ</label>
+          <label><input type="radio" name="q2" value="c"> 3eˣ</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Which substitution is commonly used for homogeneous first-order equations?</p>
+          <label><input type="radio" name="q3" value="a"> y = vx</label>
+          <label><input type="radio" name="q3" value="b"> y = x²</label>
+          <label><input type="radio" name="q3" value="c"> y = eˣ</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>4. What is the exactness condition?</p>
+          <label><input type="radio" name="q4" value="a"> M = N</label>
+          <label><input type="radio" name="q4" value="b"> ∂M/∂y = ∂N/∂x</label>
+          <label><input type="radio" name="q4" value="c"> ∂M/∂x = ∂N/∂y</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>5. The solution of dy/dx = ky is:</p>
+          <label><input type="radio" name="q5" value="a"> y = kx + C</label>
+          <label><input type="radio" name="q5" value="b"> y = Ce<sup>kx</sup></label>
+          <label><input type="radio" name="q5" value="c"> y = Cx²</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>6. Newton's law of cooling is related to:</p>
+          <label><input type="radio" name="q6" value="a"> Temperature difference</label>
+          <label><input type="radio" name="q6" value="b"> Matrix rank</label>
+          <label><input type="radio" name="q6" value="c"> Determinants</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>7. Which method is suitable for dy/dx = xy?</p>
+          <label><input type="radio" name="q7" value="a"> Variable separation</label>
+          <label><input type="radio" name="q7" value="b"> Matrix inversion</label>
+          <label><input type="radio" name="q7" value="c"> Partial fractions only</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>8. The degree of (d²y/dx²)³ + dy/dx = 0 is:</p>
+          <label><input type="radio" name="q8" value="a"> 1</label>
+          <label><input type="radio" name="q8" value="b"> 2</label>
+          <label><input type="radio" name="q8" value="c"> 3</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>9. In a population growth model dP/dt = kP, the constant k represents:</p>
+          <label><input type="radio" name="q9" value="a"> Growth-rate constant</label>
+          <label><input type="radio" name="q9" value="b"> Initial population</label>
+          <label><input type="radio" name="q9" value="c"> Time interval</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>10. A first-order linear equation has which standard form?</p>
+          <label><input type="radio" name="q10" value="a"> dy/dx + Py = Q</label>
+          <label><input type="radio" name="q10" value="b"> d²y/dx² = 0</label>
+          <label><input type="radio" name="q10" value="c"> y = mx + c</label>
+        </div>
+
+        <button class="action-btn" type="button" onclick="checkQuiz()">
+          SUBMIT ANSWERS
+        </button>
+      </form>
+
+      <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+    </section>
+
+    <section class="section">
+      <h2>09. Unit V — Learning Outcomes</h2>
+      <p>After completing this module, students should be able to:</p>
+      <ul>
+        <li>Identify the order and degree of differential equations.</li>
+        <li>Form differential equations by eliminating arbitrary constants.</li>
+        <li>Solve basic first-order separable equations.</li>
+        <li>Apply homogeneous equation substitutions.</li>
+        <li>Solve first-order linear equations using integrating factors.</li>
+        <li>Identify and solve basic exact differential equations.</li>
+        <li>Recognise differential equations in engineering models.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>SPACECORE — Academic Journey Complete</h2>
+      <p>
+        Five mathematical domains. One connected learning system.
+        From matrix algebra to differential equations, mathematics
+        provides the language for understanding complex systems.
+      </p>
+      <div class="equation">
+        MATHEMATICS × ENGINEERING × INNOVATION
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <p><strong>Unit V completion: 100%</strong></p>
+    </section>
+
+    <div class="navigation">
+      <a href="unit-4-integral-calculus.html">← Previous: Unit IV</a>
+      <a href="../index.html">Return to SPACECORE Home →</a>
+    </div>
+
+    <footer style="text-align:center;padding:25px 10px;color:#8290a6;">
+      <p>SPACECORE · OCTANE DEMONS</p>
+      <p>Designed & Developed by Sabarish P · B.Tech Information Technology</p>
+      <p>Nehru Institute of Technology · Coimbatore</p>
+    </footer>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function solveODE() {
+      const a = Number(document.getElementById("coefA").value);
+      const b = Number(document.getElementById("coefB").value);
+      const y0 = Number(document.getElementById("initialY").value);
+      const output = document.getElementById("odeResult");
+
+      if (![a, b, y0].every(Number.isFinite)) {
+        output.style.display = "block";
+        output.textContent = "Please enter valid numerical values.";
+        return;
+      }
+
+      let formula;
+
+      if (a === 0) {
+        formula = `y(x) = ${formatNumber(y0)} + (${formatNumber(b)})x`;
+      } else {
+        const equilibrium = b / a;
+        const coefficient = y0 - equilibrium;
+
+        formula =
+          `y(x) = ${formatNumber(equilibrium)} + ` +
+          `(${formatNumber(coefficient)})e^(${formatNumber(-a)}x)`;
+      }
+
+      output.style.display = "block";
+      output.innerHTML =
+        `<strong>Solution:</strong><br>${formula}` +
+        `<br><br><strong>Initial condition:</strong> y(0) = ${formatNumber(y0)}` +
+        `<br><strong>Equation:</strong> dy/dx + (${formatNumber(a)})y = ${formatNumber(b)}`;
+    }
+
+    function formatNumber(value) {
+      if (Object.is(value, -0)) value = 0;
+      return Number(value.toPrecision(8)).toString();
+    }
+
+    function checkQuiz() {
+      const answers = {
+        q1: "b",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "b",
+        q6: "a",
+        q7: "a",
+        q8: "c",
+        q9: "a",
+        q10: "a"
+      };
+
+      let score = 0;
+      let unanswered = 0;
+
+      Object.entries(answers).forEach(([question, answer]) => {
+        const selected = document.querySelector(
+          `input[name="${question}"]:checked`
+        );
+
+        if (!selected) {
+          unanswered++;
+        } else if (selected.value === answer) {
+          score++;
+        }
+      });
+
+      const feedback = document.getElementById("quizFeedback");
+
+      if (unanswered > 0) {
+        feedback.textContent =
+          `You have ${unanswered} unanswered question(s). Complete all questions to see your result.`;
+        return;
+      }
+
+      feedback.textContent =
+        `Your score: ${score}/10 — ` +
+        (score >= 8 ? "Excellent work. Strong mathematical understanding!" :
+         score >= 5 ? "Good effort. Revise the worked examples and try again." :
+         "Keep practising. Review the concepts and attempt the quiz again.");
+
+      try {
+        localStorage.setItem("spacecore_unit5_score", String(score));
+        localStorage.setItem("spacecore_unit5_completed", "true");
+      } catch (error) {
+        // Quiz results remain visible even if browser storage is unavailable.
+      }
+    }
+  </script>
+</body>
+</html>
