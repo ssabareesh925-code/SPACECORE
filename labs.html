@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070912">
+  <meta name="description" content="SPACECORE Interactive Space Laboratory — Explore engineering mathematics through space science experiments.">
+  <title>Space Labs | SPACECORE</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .labs-hero {
+      padding: 100px 8% 75px;
+      background:
+        radial-gradient(ellipse at 80% 30%, rgba(111,95,255,.17), transparent 45%),
+        #080c19;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .labs-hero h1 {
+      font-family: var(--display);
+      font-size: clamp(42px, 6vw, 75px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+    }
+
+    .labs-hero h1 span {
+      color: var(--cyan);
+    }
+
+    .labs-hero p:not(.eyebrow) {
+      max-width: 620px;
+      color: var(--muted);
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .lab-intro {
+      padding: 65px 8% 25px;
+    }
+
+    .lab-intro h2 {
+      font-family: var(--display);
+      font-size: 30px;
+    }
+
+    .lab-intro p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .lab-grid {
+      padding: 25px 8% 100px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .experiment {
+      padding: 32px;
+      background: linear-gradient(145deg, #141d34, #0b1020);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .3s;
+    }
+
+    .experiment:hover {
+      border-color: rgba(97,225,237,.45);
+      transform: translateY(-4px);
+    }
+
+    .experiment-number {
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .experiment h3 {
+      font-family: var(--display);
+      font-size: 24px;
+      margin: 15px 0 10px;
+    }
+
+    .experiment-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+      min-height: 48px;
+    }
+
+    .formula {
+      margin: 24px 0;
+      padding: 16px;
+      border-left: 2px solid var(--cyan);
+      background: rgba(97,225,237,.055);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+
+    .input-group {
+      margin: 17px 0;
+    }
+
+    .input-group label {
+      display: block;
+      color: #b9c4dc;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 13px;
+      color: white;
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      outline: none;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .input-group input:focus {
+      border-color: var(--cyan);
+    }
+
+    .calculate-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      color: #06101b;
+      background: linear-gradient(100deg, var(--cyan), var(--blue));
+      border: 0;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .calculate-btn:hover {
+      box-shadow: 0 5px 25px rgba(97,225,237,.2);
+      transform: translateY(-2px);
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 19px;
+      background: rgba(97,225,237,.07);
+      border: 1px solid rgba(97,225,237,.2);
+      border-radius: 5px;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result-label {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .result-value {
+      color: var(--cyan);
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 700;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .constants-section {
+      padding: 65px 8%;
+      background: #0c1120;
+      border-top: 1px solid var(--border);
+    }
+
+    .constants-section h2 {
+      font-family: var(--display);
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    .constants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .constant {
+      padding: 20px;
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .constant strong {
+      color: var(--cyan);
+      display: block;
+      font-family: var(--display);
+      font-size: 20px;
+    }
+
+    .constant span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .lab-disclaimer {
+      color: #78849e;
+      font-size: 11px;
+      padding: 25px 8%;
+      line-height: 1.8;
+    }
+
+    @media(max-width:750px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .constants-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:430px) {
+      .experiment {
+        padding: 23px;
+      }
+
+      .constants-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✦</span>
+    <span>SPACECORE</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#mission">Mission</a>
+    <a href="index.html#mathematics">Mathematics</a>
+    <a class="active" href="labs.html">Space Labs</a>
+    <a href="team.html">Our Team</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="labs-hero">
+  <p class="eyebrow">SPACECORE RESEARCH DIVISION / 001</p>
+  <h1>INTERACTIVE<br><span>SPACE LABS.</span></h1>
+  <p>
+    Turn mathematical equations into experiments.
+    Investigate orbital motion, black holes, gravitational
+    interactions and asteroid dynamics using engineering mathematics.
+  </p>
+</section>
+
+<section class="lab-intro">
+  <p class="eyebrow">EXPERIMENTAL ENVIRONMENT</p>
+  <h2>THE EQUATION IS YOUR TOOL.</h2>
+  <p>Enter your own values, execute the mathematical model and examine the results.</p>
+</section>
+
+<section class="lab-grid">
+
+  <!-- EXPERIMENT 01 -->
+
+  <article class="experiment">
+    <span class="experiment-number">EXPERIMENT / 001</span>
+    <h3>Orbital Velocity</h3>
+    <p class="experiment-description">
+      Calculate the ideal circular orbital velocity of an object
+      around a celestial body using Newtonian gravitational mechanics.
+    </p>
+
+    <div class="formula">
+      v = √(GM / r)
+    </div>
+
+    <div class="input-group">
+      <label for="orbitMass">Central body mass (kg)</label>
+      <input id="orbitMass" type="number" min="0" step="any" value="5.972e24">
+    </div>
+
+    <div class="input-group">
+      <label for="orbitRadius">Orbital radius from centre (m)</label>
+      <input id="orbitRadius" type="number" min="0" step="any" value="6771000">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateOrbit()">CALCULATE ORBITAL VELOCITY ↗</button>
+
+    <div class="result" id="orbitResult" aria-live="polite">
+      <div class="result-label">CALCULATED VELOCITY</div>
+      <div class="result-value" id="orbitValue"></div>
+      <div class="result-note" id="orbitNote"></div>
+    </div>
+  </article>
+
+  <!-- EXPERIMENT 02 -->
+
+  <article class="experiment">
+    <span class="experiment-number">EXPERIMENT / 002</span>
+    <h3>Black Hole Radius</h3>
+    <p class="experiment-description">
+      Calculate the Schwarzschild radius of a non-rotating,
+      uncharged black hole using its mass.
+    </p>
+
+    <div class="formula">
+      Rs = 2GM / c²
+    </div>
+
+    <div class="input-group">
+      <label for="blackMass">Black hole mass (kg)</label>
+      <input id="blackMass" type="number" min="0" step="any" value="1.989e30">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateBlackHole()">CALCULATE SCHWARZSCHILD RADIUS ↗</button>
+
+    <div class="result" id="blackResult" aria-live="polite">
+      <div class="result-label">SCHWARZSCHILD RADIUS</div>
+      <div class="result-value" id="blackValue"></div>
+      <div class="result-note" id="blackNote"></div>
+    </div>
+  </article>
+
+  <!-- EXPERIMENT 03 -->
+
+  <article class="experiment">
+    <span class="experiment-number">EXPERIMENT / 003</span>
+    <h3>Gravitational Force</h3>
+    <p class="experiment-description">
+      Investigate the gravitational attraction between two
+      masses separated by a given distance.
+    </p>
+
+    <div class="formula">
+      F = G(m₁m₂ / r²)
+    </div>
+
+    <div class="input-group">
+      <label for="massOne">First mass (kg)</label>
+      <input id="massOne" type="number" min="0" step="any" value="5.972e24">
+    </div>
+
+    <div class="input-group">
+      <label for="massTwo">Second mass (kg)</label>
+      <input id="massTwo" type="number" min="0" step="any" value="1000">
+    </div>
+
+    <div class="input-group">
+      <label for="gravityDistance">Distance between centres (m)</label>
+      <input id="gravityDistance" type="number" min="0" step="any" value="6771000">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateGravity()">CALCULATE GRAVITATIONAL FORCE ↗</button>
+
+    <div class="result" id="gravityResult" aria-live="polite">
+      <div class="result-label">GRAVITATIONAL FORCE</div>
+      <div class="result-value" id="gravityValue"></div>
+      <div class="result-note" id="gravityNote"></div>
+    </div>
+  </article>
+
+  <!-- EXPERIMENT 04 -->
+
+  <article class="experiment">
+    <span class="experiment-number">EXPERIMENT / 004</span>
+    <h3>Asteroid Kinetic Energy</h3>
+    <p class="experiment-description">
+      Estimate the kinetic energy of a moving asteroid.
+      Explore the relationship between mass and velocity.
+    </p>
+
+    <div class="formula">
+      KE = ½mv²
+    </div>
+
+    <div class="input-group">
+      <label for="asteroidMass">Asteroid mass (kg)</label>
+      <input id="asteroidMass" type="number" min="0" step="any" value="1000000">
+    </div>
+
+    <div class="input-group">
+      <label for="asteroidVelocity">Asteroid velocity (m/s)</label>
+      <input id="asteroidVelocity" type="number" min="0" step="any" value="20000">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateAsteroid()">CALCULATE KINETIC ENERGY ↗</button>
+
+    <div class="result" id="asteroidResult" aria-live="polite">
+      <div class="result-label">KINETIC ENERGY</div>
+      <div class="result-value" id="asteroidValue"></div>
+      <div class="result-note" id="asteroidNote"></div>
+    </div>
+  </article>
+
+</section>
+
+<section class="constants-section">
+  <p class="eyebrow">REFERENCE DATABASE / 001</p>
+  <h2>UNIVERSAL CONSTANTS.</h2>
+
+  <div class="constants-grid">
+
+    <div class="constant">
+      <strong>6.67430 × 10⁻¹¹</strong>
+      <span>Gravitational constant · G (m³ kg⁻¹ s⁻²)</span>
+    </div>
+
+    <div class="constant">
+      <strong>299,792,458</strong>
+      <span>Speed of light · c (m/s)</span>
+    </div>
+
+    <div class="constant">
+      <strong>5.972 × 10²⁴</strong>
+      <span>Approximate Earth mass (kg)</span>
+    </div>
+
+    <div class="constant">
+      <strong>1.989 × 10³⁰</strong>
+      <span>Approximate Solar mass (kg)</span>
+    </div>
+
+    <div class="constant">
+      <strong>6.371 × 10⁶</strong>
+      <span>Approximate Earth mean radius (m)</span>
+    </div>
+
+    <div class="constant">
+      <strong>1.496 × 10¹¹</strong>
+      <span>Approximate Astronomical Unit (m)</span>
+    </div>
+
+  </div>
+</section>
+
+<p class="lab-disclaimer">
+  SCIENTIFIC NOTE: These calculators use simplified classical
+  mechanics models. Orbital velocity assumes a circular orbit.
+  Schwarzschild radius assumes a non-rotating, uncharged black hole.
+  These experiments are educational models and not operational
+  spacecraft-navigation or impact-prediction systems.
+</p>
+
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✦</span>
+    <span>SPACECORE</span>
+  </a>
+
+  <p>Engineering Mathematics · Exploring the Cosmos.</p>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<script>
+  const G = 6.67430e-11;
+  const C = 299792458;
+
+  function readPositive(id) {
+    const value = Number(document.getElementById(id).value);
+
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error("Enter a valid positive number.");
+    }
+
+    return value;
+  }
+
+  function displayResult(resultId, valueId, noteId, value, unit, note) {
+    document.getElementById(valueId).textContent =
+      `${value.toExponential(5)} ${unit}`;
+
+    document.getElementById(noteId).textContent = note;
+
+    document.getElementById(resultId).classList.add("show");
+  }
+
+  function handleCalculation(resultId, callback) {
+    try {
+      callback();
+    } catch (error) {
+      document.getElementById(resultId).classList.remove("show");
+      alert(error.message);
+    }
+  }
+
+  function calculateOrbit() {
+    handleCalculation("orbitResult", () => {
+      const mass = readPositive("orbitMass");
+      const radius = readPositive("orbitRadius");
+
+      const velocity = Math.sqrt(G * mass / radius);
+
+      displayResult(
+        "orbitResult",
+        "orbitValue",
+        "orbitNote",
+        velocity,
+        "m/s",
+        `Approximately ${(velocity / 1000).toFixed(3)} km/s. Ideal circular orbital velocity.`
+      );
+    });
+  }
+
+  function calculateBlackHole() {
+    handleCalculation("blackResult", () => {
+      const mass = readPositive("blackMass");
+
+      const radius = (2 * G * mass) / (C * C);
+
+      displayResult(
+        "blackResult",
+        "blackValue",
+        "blackNote",
+        radius,
+        "m",
+        `Approximately ${(radius / 1000).toFixed(3)} km. Theoretical Schwarzschild radius.`
+      );
+    });
+  }
+
+  function calculateGravity() {
+    handleCalculation("gravityResult", () => {
+      const m1 = readPositive("massOne");
+      const m2 = readPositive("massTwo");
+      const distance = readPositive("gravityDistance");
+
+      const force = G * m1 * m2 / (distance * distance);
+
+      displayResult(
+        "gravityResult",
+        "gravityValue",
+        "gravityNote",
+        force,
+        "N",
+        "Magnitude of the Newtonian gravitational attraction."
+      );
+    });
+  }
+
+  function calculateAsteroid() {
+    handleCalculation("asteroidResult", () => {
+      const mass = readPositive("asteroidMass");
+      const velocity = readPositive("asteroidVelocity");
+
+      const energy = 0.5 * mass * velocity * velocity;
+
+      displayResult(
+        "asteroidResult",
+        "asteroidValue",
+        "asteroidNote",
+        energy,
+        "J",
+        `Approximately ${(energy / 4.184e15).toFixed(6)} megatons of TNT equivalent. Energy equivalence only, not an impact prediction.`
+      );
+    });
+  }
+</script>
+
+</body>
+</html>
