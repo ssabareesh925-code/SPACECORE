@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070912">
+  <meta name="description" content="Meet OCTANE DEMONS, the developers behind SPACECORE Engineering Mathematics Platform.">
+  <title>Our Team | SPACECORE</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .team-hero {
+      padding: 105px 8% 85px;
+      background:
+        radial-gradient(ellipse at 75% 35%, rgba(120,90,255,.17), transparent 45%),
+        #080c19;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+    }
+
+    .team-hero h1 span {
+      color: var(--cyan);
+    }
+
+    .team-hero p:not(.eyebrow) {
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .team-section {
+      padding: 90px 8%;
+    }
+
+    .team-section-title {
+      margin-bottom: 40px;
+    }
+
+    .team-section-title h2 {
+      font-family: var(--display);
+      font-size: clamp(30px, 4vw, 45px);
+    }
+
+    .team-section-title h2 span {
+      color: var(--cyan);
+    }
+
+    .team-section-title p:not(.eyebrow) {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .team-banner {
+      padding: 48px;
+      margin-bottom: 35px;
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(105,169,255,.16), transparent 45%),
+        linear-gradient(130deg, #151d35, #0c1222);
+      border: 1px solid rgba(97,225,237,.22);
+      border-radius: 9px;
+    }
+
+    .team-banner .team-name {
+      font-family: var(--display);
+      font-size: clamp(38px, 7vw, 65px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(100deg, #61e1ed, #8e9aff, #a58aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .team-banner .team-tagline {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 12px;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .member-card {
+      padding: 27px;
+      background: linear-gradient(145deg, #141d34, #0b1020);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(97,225,237,.45);
+    }
+
+    .member-index {
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .member-avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 22px 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #192f50, #292454);
+      border: 1px solid rgba(97,225,237,.3);
+      color: var(--cyan);
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .member-card h3 {
+      font-family: var(--display);
+      font-size: 19px;
+    }
+
+    .member-role {
+      color: var(--cyan);
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .member-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+      line-height: 1.8;
+    }
+
+    .faculty-section {
+      background: #0c1120;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faculty-card {
+      max-width: 760px;
+      padding: 38px;
+      background: linear-gradient(145deg, #141d34, #0b1020);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .faculty-card h3 {
+      font-family: var(--display);
+      font-size: 26px;
+      margin: 16px 0 8px;
+    }
+
+    .faculty-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .credit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .credit-card {
+      padding: 28px;
+      background: #10182a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .credit-card h3 {
+      font-family: var(--display);
+      font-size: 18px;
+      margin: 12px 0;
+    }
+
+    .credit-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .developer-credit {
+      margin-top: 45px;
+      padding: 35px;
+      text-align: center;
+      background: linear-gradient(135deg, #121d34, #111027);
+      border: 1px solid rgba(97,225,237,.25);
+      border-radius: 8px;
+    }
+
+    .developer-credit h2 {
+      font-family: var(--display);
+      font-size: 25px;
+      margin: 12px 0;
+    }
+
+    .developer-credit h2 span {
+      color: var(--cyan);
+    }
+
+    .developer-credit p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media(max-width:750px) {
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .credit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-banner,
+      .faculty-card {
+        padding: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✦</span>
+    <span>SPACECORE</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#mission">Mission</a>
+    <a href="index.html#mathematics">Mathematics</a>
+    <a href="labs.html">Space Labs</a>
+    <a class="active" href="team.html">Our Team</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="team-hero">
+  <p class="eyebrow">THE PEOPLE BEHIND THE MISSION / 005</p>
+
+  <h1>BEHIND EVERY<br><span>GREAT DISCOVERY.</span></h1>
+
+  <p>
+    A student-driven engineering mathematics project built
+    through collaboration, mathematical exploration and
+    a shared passion for technology and space science.
+  </p>
+</section>
+
+<section class="team-section">
+
+  <div class="team-section-title">
+    <p class="eyebrow">DEVELOPMENT UNIT / 001</p>
+    <h2>INTRODUCING <span>OCTANE DEMONS.</span></h2>
+    <p>The team responsible for designing and developing SPACECORE.</p>
+  </div>
+
+  <div class="team-banner">
+    <div class="team-name">OCTANE DEMONS</div>
+    <div class="team-tagline">FIVE MINDS. ONE MISSION. INFINITE POSSIBILITIES.</div>
+  </div>
+
+  <div class="member-grid">
+
+    <article class="member-card">
+      <span class="member-index">MEMBER / 001</span>
+      <div class="member-avatar">RV</div>
+      <h3>Renuka Varshini V</h3>
+      <div class="member-role">PROJECT TEAM MEMBER</div>
+      <p>Contributing to the collaborative development and academic project activities of SPACECORE.</p>
+    </article>
+
+    <article class="member-card">
+      <span class="member-index">MEMBER / 002</span>
+      <div class="member-avatar">SP</div>
+      <h3>Sabarish P</h3>
+      <div class="member-role">LEAD DEVELOPER</div>
+      <p>Project concept, platform architecture, interface development, mathematical implementation and integration.</p>
+    </article>
+
+    <article class="member-card">
+      <span class="member-index">MEMBER / 003</span>
+      <div class="member-avatar">SS</div>
+      <h3>Sakthivel S</h3>
+      <div class="member-role">PROJECT TEAM MEMBER</div>
+      <p>Contributing to the collaborative development and academic project activities of SPACECORE.</p>
+    </article>
+
+    <article class="member-card">
+      <span class="member-index">MEMBER / 004</span>
+      <div class="member-avatar">SM</div>
+      <h3>Santhosh M</h3>
+      <div class="member-role">PROJECT TEAM MEMBER</div>
+      <p>Contributing to the collaborative development and academic project activities of SPACECORE.</p>
+    </article>
+
+    <article class="member-card">
+      <span class="member-index">MEMBER / 005</span>
+      <div class="member-avatar">SB</div>
+      <h3>Shameera Banu SR</h3>
+      <div class="member-role">PROJECT TEAM MEMBER</div>
+      <p>Contributing to the collaborative development and academic project activities of SPACECORE.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="team-section faculty-section">
+
+  <div class="team-section-title">
+    <p class="eyebrow">ACADEMIC GUIDANCE / 002</p>
+    <h2>FACULTY <span>GUIDANCE.</span></h2>
+  </div>
+
+  <article class="faculty-card">
+    <span class="member-index">FACULTY GUIDE / U23MA102</span>
+
+    <h3>Dr. S. Amali Theresa</h3>
+
+    <p>
+      Faculty Guide<br>
+      Calculus for Engineers — U23MA102
+    </p>
+
+    <p style="margin-top:18px">
+      Academic guidance and support for the engineering
+      mathematics project and its application-oriented learning.
+    </p>
+  </article>
+
+</section>
+
+<section class="team-section">
+
+  <div class="team-section-title">
+    <p class="eyebrow">INSTITUTIONAL ACKNOWLEDGEMENT / 003</p>
+    <h2>OUR <span>INSTITUTION.</span></h2>
+  </div>
+
+  <div class="credit-grid">
+
+    <article class="credit-card">
+      <span class="member-index">INSTITUTION / 001</span>
+      <h3>Nehru Institute of Technology</h3>
+      <p>
+        Coimbatore, Tamil Nadu, India.<br>
+        An engineering institution supporting technical
+        education, academic learning and student innovation.
+      </p>
+    </article>
+
+    <article class="credit-card">
+      <span class="member-index">DEPARTMENT / 002</span>
+      <h3>Department of Information Technology</h3>
+      <p>
+        B.Tech Information Technology.<br>
+        Academic environment for technology-driven
+        development and interdisciplinary project exploration.
+      </p>
+    </article>
+
+    <article class="credit-card">
+      <span class="member-index">COURSE / 003</span>
+      <h3>Calculus for Engineers</h3>
+      <p>
+        Course Code: U23MA102<br>
+        Engineering Mathematics<br>
+        Academic Year: 2026
+      </p>
+    </article>
+
+    <article class="credit-card">
+      <span class="member-index">PROJECT / 004</span>
+      <h3>SPACECORE</h3>
+      <p>
+        An interactive mathematical learning platform connecting
+        matrices, calculus, differential equations and multiple
+        integrals with selected space-science applications.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="developer-credit">
+    <p class="eyebrow">PLATFORM DESIGN & DEVELOPMENT</p>
+    <h2>DESIGNED & DEVELOPED BY<br><span>SABARISH P</span></h2>
+    <p>B.Tech Information Technology · Nehru Institute of Technology</p>
+    <p style="margin-top:10px">OCTANE DEMONS · 2026</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">✦</span>
+    <span>SPACECORE</span>
+  </a>
+
+  <p>Exploring the universe through the power of mathematics.</p>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
