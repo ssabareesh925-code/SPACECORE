@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080912">
+<title>Unit III — Multivariable Calculus | SPACECORE</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.unit-hero {
+  padding:85px 8%;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(91,147,255,.18),transparent 45%),
+    radial-gradient(ellipse at 15% 85%,rgba(154,123,255,.09),transparent 40%),
+    #080c19;
+  border-bottom:1px solid var(--border);
+}
+.unit-hero h1 {
+  font:700 clamp(43px,7vw,78px) var(--display);
+  letter-spacing:-3px;
+  line-height:1.1;
+}
+.unit-hero h1 span {color:#81aaff}
+.unit-hero p:not(.eyebrow) {
+  color:var(--muted);
+  max-width:700px;
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.9;
+}
+.unit-layout {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:45px;
+  padding:55px 8% 100px;
+  align-items:start;
+}
+.unit-sidebar {
+  position:sticky;
+  top:100px;
+  padding:22px;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.unit-sidebar h3 {
+  font:600 15px var(--display);
+  margin-bottom:17px;
+}
+.unit-sidebar a {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 8px;
+  border-left:2px solid transparent;
+}
+.unit-sidebar a:hover {
+  color:#81aaff;
+  border-color:#81aaff;
+}
+.lesson {margin-bottom:65px;scroll-margin-top:100px}
+.lesson-label {
+  color:#81aaff;
+  font:11px var(--mono);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+.lesson h2 {
+  font:600 clamp(26px,3.5vw,36px) var(--display);
+  margin-bottom:20px;
+}
+.lesson h3 {
+  font:600 19px var(--display);
+  margin:27px 0 12px;
+}
+.lesson p,.lesson li {
+  color:#a8b2c9;
+  font-size:13px;
+  line-height:2;
+}
+.lesson ul,.lesson ol {padding-left:22px;margin:12px 0}
+.math-box {
+  padding:22px;
+  margin:20px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-left:3px solid #81aaff;
+  border-radius:5px;
+  overflow-x:auto;
+}
+.math-box strong {
+  display:block;
+  color:#a8c5ff;
+  font:12px var(--mono);
+  margin-bottom:12px;
+}
+.equation {
+  color:#f0f3ff;
+  font:16px var(--mono);
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.example {
+  padding:25px;
+  margin:22px 0;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.example-tag {
+  color:#81aaff;
+  font:10px var(--mono);
+  letter-spacing:2px;
+}
+.example h3 {margin:12px 0}
+.step {
+  padding:13px 16px;
+  margin:12px 0;
+  background:#0b1120;
+  border-left:2px solid #81aaff;
+}
+.step strong {
+  color:#a8c5ff;
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+.step p {font-family:var(--mono);font-size:12px}
+.concept-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+.concept {
+  padding:20px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+.concept h3 {margin:0 0 8px;color:#a8c5ff;font-size:16px}
+.concept p {font-size:12px}
+.note {
+  padding:17px;
+  margin:20px 0;
+  background:rgba(129,170,255,.07);
+  border:1px solid rgba(129,170,255,.25);
+  border-radius:5px;
+}
+.note p {color:#c2d5ff}
+.tool-panel {
+  padding:25px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:20px;
+}
+.tool-panel label {
+  display:block;
+  color:#bdc8dc;
+  font-size:12px;
+  margin:13px 0 7px;
+}
+.tool-panel input,.tool-panel select {
+  width:100%;
+  padding:12px;
+  background:#080d1a;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  outline:none;
+}
+.tool-panel input:focus {border-color:#81aaff}
+.action-btn {
+  border:0;
+  padding:13px 20px;
+  margin-top:16px;
+  width:100%;
+  color:#07101b;
+  background:linear-gradient(100deg,#a8c5ff,#81aaff);
+  border-radius:5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.tool-result {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  background:#0a1821;
+  border:1px solid rgba(129,170,255,.3);
+  border-radius:5px;
+}
+.tool-result.show {display:block}
+.tool-result p {
+  color:#c9dcff;
+  font-family:var(--mono);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.quiz-question {
+  padding:22px;
+  margin:16px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.quiz-question p {color:white;margin-bottom:12px}
+.quiz-question label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:8px 0;
+  cursor:pointer;
+}
+.quiz-question input {accent-color:#81aaff;margin-right:8px}
+.quiz-feedback {
+  color:#c9dcff;
+  font-size:12px;
+  margin-top:10px;
+}
+.lesson-progress {
+  height:5px;
+  background:#1a2438;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:15px;
+}
+.lesson-progress div {
+  height:100%;
+  width:0;
+  background:#81aaff;
+  transition:.3s;
+}
+.unit-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:30px;
+  border-top:1px solid var(--border);
+}
+.unit-navigation a {color:#a8c5ff;font-size:12px}
+@media(max-width:850px) {
+  .unit-layout {grid-template-columns:1fr}
+  .unit-sidebar {position:relative;top:auto}
+  .unit-sidebar nav {display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px) {
+  .concept-grid {grid-template-columns:1fr}
+  .math-box,.example {padding:16px}
+  .equation {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#mathematics">Mathematics</a>
+    <a href="../labs.html">Space Labs</a>
+    <a href="../team.html">Our Team</a>
+  </nav>
+</header>
+
+<section class="unit-hero">
+  <p class="eyebrow">ACADEMIC ARCHIVE / U23MA102 / UNIT 03</p>
+  <h1>BEYOND<br><span>ONE DIMENSION.</span></h1>
+  <p>
+    Explore functions that depend on multiple variables.
+    Understand how mathematical surfaces change, how partial
+    derivatives describe those changes, and how multivariable
+    calculus supports engineering optimisation.
+  </p>
+  <p style="font-family:var(--mono);font-size:11px;color:#a8c5ff;margin-top:25px">
+    UNIT 03 · MULTIVARIABLE CALCULUS · 2026
+  </p>
+</section>
+
+<div class="unit-layout">
+
+<aside class="unit-sidebar">
+  <h3>UNIT CONTENTS</h3>
+  <nav>
+    <a href="#introduction">01. Introduction</a>
+    <a href="#functions">02. Functions of Two Variables</a>
+    <a href="#partial">03. Partial Derivatives</a>
+    <a href="#higher">04. Higher Derivatives</a>
+    <a href="#total">05. Total Differentiation</a>
+    <a href="#chain">06. Chain Rule</a>
+    <a href="#euler">07. Euler's Theorem</a>
+    <a href="#extrema">08. Maxima and Minima</a>
+    <a href="#applications">09. Applications</a>
+    <a href="#calculator">10. Partial Derivative Lab</a>
+    <a href="#quiz">11. Practice Quiz</a>
+  </nav>
+  <div class="lesson-progress"><div id="progressBar"></div></div>
+  <p id="progressText" style="font-size:10px;color:var(--muted);margin-top:8px">0% explored</p>
+</aside>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<section class="lesson" id="introduction">
+  <p class="lesson-label">SECTION 01 / FOUNDATIONS</p>
+  <h2>Introduction to Multivariable Calculus</h2>
+
+  <p>
+    In ordinary differential calculus, a function generally depends
+    on one independent variable. However, many real-world engineering
+    systems depend on two or more independent variables.
+  </p>
+
+  <p>
+    Multivariable calculus extends differentiation to functions
+    involving several independent variables.
+  </p>
+
+  <div class="math-box">
+    <strong>GENERAL FUNCTION</strong>
+    <div class="equation">
+      z = f(x,y)
+    </div>
+    <p>Here, z is a dependent variable and x and y are independent variables.</p>
+  </div>
+
+  <h3>Where is it useful?</h3>
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Space Science</h3>
+      <p>Mathematical models of physical quantities that vary with position in space.</p>
+    </div>
+    <div class="concept">
+      <h3>Thermodynamics</h3>
+      <p>Temperature and energy models involving multiple changing variables.</p>
+    </div>
+    <div class="concept">
+      <h3>Computer Graphics</h3>
+      <p>Surfaces, lighting and spatial geometry calculations.</p>
+    </div>
+    <div class="concept">
+      <h3>Engineering Design</h3>
+      <p>Optimising systems that depend on multiple design parameters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTIONS -->
+
+<section class="lesson" id="functions">
+  <p class="lesson-label">SECTION 02 / FUNCTIONAL REPRESENTATION</p>
+  <h2>Functions of Two Variables</h2>
+
+  <p>
+    A function of two variables assigns a unique value of z to
+    every permitted pair of values (x,y).
+  </p>
+
+  <div class="math-box">
+    <strong>FUNCTION NOTATION</strong>
+    <div class="equation">
+      z = f(x,y)
+    </div>
+    <p>Example: z = x² + y²</p>
+  </div>
+
+  <h3>Domain and Range</h3>
+  <ul>
+    <li><strong>Domain:</strong> The set of all permitted input pairs (x,y).</li>
+    <li><strong>Range:</strong> The set of all output values z produced by the function.</li>
+  </ul>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 01</span>
+    <h3>Evaluate f(x,y) = x² + 2xy + y² at (2,3).</h3>
+    <div class="step">
+      <strong>STEP 1 — SUBSTITUTE VALUES</strong>
+      <p>f(2,3) = 2² + 2(2)(3) + 3²</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — SIMPLIFY</strong>
+      <p>= 4 + 12 + 9</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">f(2,3) = 25</div>
+    </div>
+  </div>
+
+  <h3>Level Curves</h3>
+  <p>
+    A level curve is obtained by setting the function value equal
+    to a constant. It represents points in the xy-plane where the
+    function has the same value.
+  </p>
+
+  <div class="math-box">
+    <strong>EXAMPLE</strong>
+    <div class="equation">
+      z = x² + y²<br><br>
+      For z = 9:<br>
+      x² + y² = 9
+    </div>
+    <p>This is a circle of radius 3 centred at the origin.</p>
+  </div>
+</section>
+
+<!-- PARTIAL DERIVATIVES -->
+
+<section class="lesson" id="partial">
+  <p class="lesson-label">SECTION 03 / CORE CONCEPT</p>
+  <h2>Partial Derivatives</h2>
+
+  <p>
+    A partial derivative measures the rate of change of a
+    multivariable function with respect to one independent variable,
+    while keeping the other independent variables constant.
+  </p>
+
+  <div class="math-box">
+    <strong>FIRST-ORDER PARTIAL DERIVATIVES</strong>
+    <div class="equation">
+      ∂z/∂x = lim h→0 [f(x+h,y) − f(x,y)]/h<br><br>
+      ∂z/∂y = lim h→0 [f(x,y+h) − f(x,y)]/h
+    </div>
+  </div>
+
+  <h3>Basic Rules</h3>
+  <ul>
+    <li>When differentiating with respect to x, treat y as a constant.</li>
+    <li>When differentiating with respect to y, treat x as a constant.</li>
+    <li>Apply ordinary differentiation rules to the variable being differentiated.</li>
+  </ul>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 02</span>
+    <h3>Find the first-order partial derivatives of:</h3>
+    <div class="equation">z = x³ + 2x²y + 3xy² + y³</div>
+
+    <div class="step">
+      <strong>STEP 1 — DIFFERENTIATE WITH RESPECT TO x</strong>
+      <p>∂z/∂x = 3x² + 4xy + 3y²</p>
+      <p>Here y is treated as a constant.</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE WITH RESPECT TO y</strong>
+      <p>∂z/∂y = 2x² + 6xy + 3y²</p>
+      <p>Here x is treated as a constant.</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWERS</strong>
+      <div class="equation">
+        ∂z/∂x = 3x² + 4xy + 3y²<br><br>
+        ∂z/∂y = 2x² + 6xy + 3y²
+      </div>
+    </div>
+  </div>
+
+  <h3>Geometrical Interpretation</h3>
+  <p>
+    For a surface z = f(x,y), the partial derivative with respect
+    to x describes the slope of the surface in the x-direction
+    while y remains fixed. The partial derivative with respect to
+    y describes the slope in the y-direction while x remains fixed.
+  </p>
+</section>
+
+<!-- HIGHER DERIVATIVES -->
+
+<section class="lesson" id="higher">
+  <p class="lesson-label">SECTION 04 / SECOND-ORDER ANALYSIS</p>
+  <h2>Higher-Order Partial Derivatives</h2>
+
+  <p>
+    Higher-order partial derivatives are obtained by differentiating
+    a function repeatedly with respect to its variables.
+  </p>
+
+  <div class="math-box">
+    <strong>SECOND-ORDER DERIVATIVES</strong>
+    <div class="equation">
+      ∂²z/∂x²<br><br>
+      ∂²z/∂y²<br><br>
+      ∂²z/∂x∂y<br><br>
+      ∂²z/∂y∂x
+    </div>
+  </div>
+
+  <p>
+    The derivatives ∂²z/∂x∂y and ∂²z/∂y∂x are called mixed
+    partial derivatives.
+  </p>
+
+  <div class="note">
+    <p>
+      Clairaut's theorem states that if the relevant second partial
+      derivatives are continuous in a neighbourhood of a point,
+      then the mixed partial derivatives are equal at that point.
+    </p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 03</span>
+    <h3>Find all second-order partial derivatives of:</h3>
+    <div class="equation">z = x²y³ + 3xy</div>
+
+    <div class="step">
+      <strong>STEP 1 — FIRST DERIVATIVES</strong>
+      <p>zₓ = 2xy³ + 3y</p>
+      <p>zᵧ = 3x²y² + 3x</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE zₓ WITH RESPECT TO x</strong>
+      <p>zₓₓ = 2y³</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — DIFFERENTIATE zᵧ WITH RESPECT TO y</strong>
+      <p>zᵧᵧ = 6x²y</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — FIND MIXED DERIVATIVES</strong>
+      <p>zₓᵧ = 6xy² + 3</p>
+      <p>zᵧₓ = 6xy² + 3</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWERS</strong>
+      <div class="equation">
+        zₓₓ = 2y³<br>
+        zᵧᵧ = 6x²y<br>
+        zₓᵧ = zᵧₓ = 6xy² + 3
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOTAL DIFFERENTIATION -->
+
+<section class="lesson" id="total">
+  <p class="lesson-label">SECTION 05 / VARIABLE DEPENDENCY</p>
+  <h2>Total Differentiation</h2>
+
+  <p>
+    When a dependent variable is a function of multiple independent
+    variables, total differentiation accounts for changes in all
+    independent variables.
+  </p>
+
+  <div class="math-box">
+    <strong>TOTAL DIFFERENTIAL</strong>
+    <div class="equation">
+      z = f(x,y)<br><br>
+      dz = (∂z/∂x)dx + (∂z/∂y)dy
+    </div>
+  </div>
+
+  <p>
+    The expression dz is the total differential. It gives the
+    differential change predicted by the first-order approximation.
+  </p>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 04</span>
+    <h3>Find dz if z = x² + 3xy + y².</h3>
+
+    <div class="step">
+      <strong>STEP 1 — FIND PARTIAL DERIVATIVES</strong>
+      <p>∂z/∂x = 2x + 3y</p>
+      <p>∂z/∂y = 3x + 2y</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — APPLY TOTAL DIFFERENTIAL</strong>
+      <p>dz = (2x + 3y)dx + (3x + 2y)dy</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">
+        dz = (2x + 3y)dx + (3x + 2y)dy
+      </div>
+    </div>
+  </div>
+
+  <h3>Approximate Change</h3>
+  <p>
+    For sufficiently small changes dx and dy, the change in z
+    can be approximated using the total differential:
+  </p>
+
+  <div class="math-box">
+    <div class="equation">Δz ≈ dz</div>
+  </div>
+</section>
+
+<!-- CHAIN RULE -->
+
+<section class="lesson" id="chain">
+  <p class="lesson-label">SECTION 06 / COMPOSITE FUNCTIONS</p>
+  <h2>Chain Rule for Several Variables</h2>
+
+  <p>
+    The chain rule is used when a function depends on variables
+    that themselves depend on another variable.
+  </p>
+
+  <div class="math-box">
+    <strong>GENERAL FORM</strong>
+    <div class="equation">
+      z = f(x,y)<br>
+      x = x(t), y = y(t)<br><br>
+      dz/dt = (∂z/∂x)(dx/dt)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + (∂z/∂y)(dy/dt)
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 05</span>
+    <h3>Find dz/dt if:</h3>
+    <div class="equation">
+      z = x² + y²<br>
+      x = 2t, y = 3t
+    </div>
+
+    <div class="step">
+      <strong>STEP 1 — PARTIAL DERIVATIVES</strong>
+      <p>∂z/∂x = 2x</p>
+      <p>∂z/∂y = 2y</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE x AND y</strong>
+      <p>dx/dt = 2</p>
+      <p>dy/dt = 3</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — APPLY CHAIN RULE</strong>
+      <p>dz/dt = (2x)(2) + (2y)(3)</p>
+      <p>= 4x + 6y</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — SUBSTITUTE x = 2t AND y = 3t</strong>
+      <p>= 4(2t) + 6(3t)</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">dz/dt = 26t</div>
+    </div>
+  </div>
+</section>
+
+<!-- EULER -->
+
+<section class="lesson" id="euler">
+  <p class="lesson-label">SECTION 07 / HOMOGENEOUS FUNCTIONS</p>
+  <h2>Euler's Theorem for Homogeneous Functions</h2>
+
+  <p>
+    A homogeneous function is a function in which every term has
+    the same total degree.
+  </p>
+
+  <div class="math-box">
+    <strong>DEFINITION</strong>
+    <div class="equation">
+      f(tx,ty) = tⁿ f(x,y)
+    </div>
+    <p>Here n is the degree of homogeneity.</p>
+  </div>
+
+  <h3>Euler's Theorem</h3>
+  <div class="math-box">
+    <strong>THEOREM</strong>
+    <div class="equation">
+      x(∂z/∂x) + y(∂z/∂y) = nz
+    </div>
+    <p>For a differentiable homogeneous function of degree n.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 06</span>
+    <h3>Verify Euler's theorem for:</h3>
+    <div class="equation">z = x² + 2xy + y²</div>
+
+    <div class="step">
+      <strong>STEP 1 — IDENTIFY DEGREE</strong>
+      <p>Every term has degree 2. Therefore n = 2.</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — FIND PARTIAL DERIVATIVES</strong>
+      <p>zₓ = 2x + 2y</p>
+      <p>zᵧ = 2x + 2y</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — APPLY EULER'S EXPRESSION</strong>
+      <p>xzₓ + yzᵧ</p>
+      <p>= x(2x + 2y) + y(2x + 2y)</p>
+      <p>= 2x² + 4xy + 2y²</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — COMPARE WITH 2z</strong>
+      <p>2z = 2x² + 4xy + 2y²</p>
+    </div>
+
+    <div class="math-box">
+      <strong>VERIFIED</strong>
+      <div class="equation">xzₓ + yzᵧ = 2z</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTREMA -->
+
+<section class="lesson" id="extrema">
+  <p class="lesson-label">SECTION 08 / OPTIMISATION</p>
+  <h2>Maxima and Minima of Two Variables</h2>
+
+  <p>
+    Multivariable optimisation is concerned with finding the
+    maximum or minimum values of a function involving two or
+    more independent variables.
+  </p>
+
+  <h3>Stationary Points</h3>
+  <p>
+    For a differentiable function z = f(x,y), a stationary point
+    generally satisfies both first-order partial derivatives equal
+    to zero.
+  </p>
+
+  <div class="math-box">
+    <strong>STATIONARY POINT CONDITIONS</strong>
+    <div class="equation">
+      ∂z/∂x = 0<br><br>
+      ∂z/∂y = 0
+    </div>
+  </div>
+
+  <h3>Second Derivative Test</h3>
+  <div class="math-box">
+    <strong>DISCRIMINANT</strong>
+    <div class="equation">
+      D = fₓₓ fᵧᵧ − (fₓᵧ)²
+    </div>
+  </div>
+
+  <ul>
+    <li>If D is positive and fₓₓ is positive, the point is a local minimum.</li>
+    <li>If D is positive and fₓₓ is negative, the point is a local maximum.</li>
+    <li>If D is negative, the point is a saddle point.</li>
+    <li>If D is zero, the test is inconclusive.</li>
+  </ul>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 07</span>
+    <h3>Find the stationary point of:</h3>
+    <div class="equation">f(x,y) = x² + y² − 4x − 6y + 13</div>
+
+    <div class="step">
+      <strong>STEP 1 — FIRST PARTIAL DERIVATIVES</strong>
+      <p>fₓ = 2x − 4</p>
+      <p>fᵧ = 2y − 6</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 2 — EQUATE TO ZERO</strong>
+      <p>2x − 4 = 0 → x = 2</p>
+      <p>2y − 6 = 0 → y = 3</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 3 — SECOND PARTIAL DERIVATIVES</strong>
+      <p>fₓₓ = 2</p>
+      <p>fᵧᵧ = 2</p>
+      <p>fₓᵧ = 0</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 4 — CALCULATE D</strong>
+      <p>D = (2)(2) − (0)² = 4</p>
+    </div>
+
+    <div class="step">
+      <strong>STEP 5 — CLASSIFY</strong>
+      <p>D > 0 and fₓₓ > 0. Therefore, the point is a local minimum.</p>
+    </div>
+
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">
+        Minimum point = (2,3)<br>
+        Minimum value = 0
+      </div>
+    </div>
+  </div>
+
+  <h3>Engineering Optimisation</h3>
+  <p>
+    Suppose an engineering design has a cost function depending
+    on two design parameters. Partial derivatives can identify
+    stationary points, and the second derivative test can help
+    classify them.
+  </p>
+
+  <div class="note">
+    <p>
+      A stationary point is not automatically a global optimum.
+      Domain boundaries and other constraints must also be considered.
+    </p>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="lesson" id="applications">
+  <p class="lesson-label">SECTION 09 / REAL-WORLD SYSTEMS</p>
+  <h2>Applications of Multivariable Calculus</h2>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Temperature Fields</h3>
+      <p>
+        Temperature can be modelled as T(x,y,z), describing how
+        temperature varies throughout a three-dimensional region.
+      </p>
+    </div>
+    <div class="concept">
+      <h3>Fluid Mechanics</h3>
+      <p>
+        Fluid properties such as pressure and velocity may vary
+        with position and time.
+      </p>
+    </div>
+    <div class="concept">
+      <h3>Space Systems</h3>
+      <p>
+        Position-dependent physical models can involve several
+        spatial variables.
+      </p>
+    </div>
+    <div class="concept">
+      <h3>Optimisation</h3>
+      <p>
+        Multiple design variables can be analysed together to
+        improve a mathematical objective function.
+      </p>
+    </div>
+  </div>
+
+  <h3>Example: Temperature Distribution</h3>
+  <p>
+    Consider a simplified temperature model:
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      T(x,y) = 100 − 2x² − 3y²
+    </div>
+    <p>
+      The partial derivatives describe the rate at which
+      temperature changes along the x and y directions.
+    </p>
+  </div>
+  <div class="math-box">
+    <strong>TEMPERATURE GRADIENT COMPONENTS</strong>
+    <div class="equation">
+      ∂T/∂x = −4x<br><br>
+      ∂T/∂y = −6y
+    </div>
+  </div>
+  <p>
+    This model illustrates how partial derivatives describe
+    spatial changes in a field.
+  </p>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="lesson" id="calculator">
+  <p class="lesson-label">SECTION 10 / INTERACTIVE EXPERIMENT</p>
+  <h2>Partial Derivative Lab</h2>
+
+  <p>
+    Explore a quadratic function of two variables and calculate
+    its partial derivatives at a chosen point.
+  </p>
+
+  <div class="tool-panel">
+    <p style="color:#a8c5ff;font-family:var(--mono);font-size:12px">
+      FUNCTION MODEL
+    </p>
+    <div class="equation">f(x,y) = ax² + bxy + cy² + dx + ey + k</div>
+
+    <label for="coefA">Coefficient a — x²</label>
+    <input id="coefA" type="number" value="2" step="any">
+
+    <label for="coefB">Coefficient b — xy</label>
+    <input id="coefB" type="number" value="3" step="any">
+
+    <label for="coefC">Coefficient c — y²</label>
+    <input id="coefC" type="number" value="1" step="any">
+
+    <label for="coefD">Coefficient d — x</label>
+    <input id="coefD" type="number" value="4" step="any">
+
+    <label for="coefE">Coefficient e — y</label>
+    <input id="coefE" type="number" value="2" step="any">
+
+    <label for="coefK">Constant k</label>
+    <input id="coefK" type="number" value="5" step="any">
+
+    <label for="inputX">Evaluate at x =</label>
+    <input id="inputX" type="number" value="2" step="any">
+
+    <label for="inputY">Evaluate at y =</label>
+    <input id="inputY" type="number" value="3" step="any">
+
+    <button class="action-btn" onclick="calculatePartial()">CALCULATE PARTIAL DERIVATIVES ↗</button>
+
+    <div class="tool-result" id="partialResult" aria-live="polite">
+      <p id="partialOutput"></p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>
+      This laboratory calculates the first and second partial
+      derivatives of the displayed quadratic model. It is an
+      educational calculator, not a general symbolic algebra system.
+    </p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="lesson" id="quiz">
+  <p class="lesson-label">SECTION 11 / KNOWLEDGE ASSESSMENT</p>
+  <h2>Unit III Practice Quiz</h2>
+  <p>Test your understanding of multivariable calculus.</p>
+
+  <div id="quizContainer"></div>
+
+  <button class="action-btn" onclick="submitQuiz()">SUBMIT ANSWERS ↗</button>
+
+  <div class="tool-result" id="quizResult" aria-live="polite">
+    <p id="quizOutput"></p>
+  </div>
+</section>
+
+<div class="unit-navigation">
+  <a href="unit-2-differential-calculus.html">← Previous: Unit II</a>
+  <a href="unit-4-integral-calculus.html">Next: Unit IV →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <p>Exploring the universe through the power of mathematics.</p>
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+
+<script>
+/* PARTIAL DERIVATIVE LAB */
+
+function calculatePartial() {
+  const ids = [
+    "coefA","coefB","coefC","coefD",
+    "coefE","coefK","inputX","inputY"
+  ];
+
+  const values = ids.map(id =>
+    Number(document.getElementById(id).value)
+  );
+
+  const output = document.getElementById("partialOutput");
+  const result = document.getElementById("partialResult");
+
+  if (values.some(value => !Number.isFinite(value))) {
+    output.textContent = "Please enter valid finite numbers.";
+    result.classList.add("show");
+    return;
+  }
+
+  const [a,b,c,d,e,k,x,y] = values;
+
+  // Original function
+  const f = a*x*x + b*x*y + c*y*y + d*x + e*y + k;
+
+  // First partial derivatives
+  const fx = 2*a*x + b*y + d;
+  const fy = b*x + 2*c*y + e;
+
+  // Second partial derivatives
+  const fxx = 2*a;
+  const fyy = 2*c;
+  const fxy = b;
+  const fyx = b;
+
+  // Hessian determinant
+  const D = fxx*fyy - fxy*fxy;
+
+  output.textContent =
+    "FUNCTION VALUE\n" +
+    "f(" + x + "," + y + ") = " + f + "\n\n" +
+
+    "FIRST PARTIAL DERIVATIVES\n" +
+    "fx = 2ax + by + d\n" +
+    "fx(" + x + "," + y + ") = " + fx + "\n\n" +
+
+    "fy = bx + 2cy + e\n" +
+    "fy(" + x + "," + y + ") = " + fy + "\n\n" +
+
+    "SECOND PARTIAL DERIVATIVES\n" +
+    "fxx = " + fxx + "\n" +
+    "fyy = " + fyy + "\n" +
+    "fxy = " + fxy + "\n" +
+    "fyx = " + fyx + "\n\n" +
+
+    "HESSIAN DETERMINANT\n" +
+    "D = fxx × fyy − (fxy)²\n" +
+    "D = " + D;
+
+  result.classList.add("show");
+}
+
+/* QUIZ */
+
+const questions = [
+  {
+    q:"What is a function of two variables commonly written as?",
+    options:["y = f(x)","z = f(x,y)","x = f(y)","f = x + y"],
+    answer:1,
+    explanation:"A function of two variables is commonly represented as z = f(x,y)."
+  },
+  {
+    q:"When differentiating with respect to x, what happens to y?",
+    options:["It becomes zero","It becomes one","It is treated as a constant","It is removed"],
+    answer:2,
+    explanation:"The other independent variable is held constant."
+  },
+  {
+    q:"What symbol represents a partial derivative?",
+    options:["∫","∂","Σ","√"],
+    answer:1,
+    explanation:"The symbol ∂ represents partial differentiation."
+  },
+  {
+    q:"If z = x² + y², what is ∂z/∂x?",
+    options:["2y","2x","x + y","2x + 2y"],
+    answer:1,
+    explanation:"When differentiating with respect to x, y² is constant."
+  },
+  {
+    q:"What is the total differential of z = f(x,y)?",
+    options:[
+      "dz = f dx",
+      "dz = fx dx + fy dy",
+      "dz = dx + dy",
+      "dz = fx + fy"
+    ],
+    answer:1,
+    explanation:"The total differential combines both partial derivative contributions."
+  },
+  {
+    q:"What does a homogeneous function satisfy?",
+    options:[
+      "f(tx,ty) = tⁿf(x,y)",
+      "f(x,y) = 0",
+      "f(x,y) = x + y",
+      "f(tx,ty) = f(x,y) + t"
+    ],
+    answer:0,
+    explanation:"A homogeneous function of degree n satisfies this scaling relation."
+  },
+  {
+    q:"What is the stationary point condition for a function of two variables?",
+    options:[
+      "fx = 1 and fy = 1",
+      "fx = 0 and fy = 0",
+      "fxx = 0 and fyy = 0",
+      "x = y"
+    ],
+    answer:1,
+    explanation:"Both first-order partial derivatives must be zero at a differentiable stationary point."
+  },
+  {
+    q:"What does a negative Hessian determinant indicate in the second derivative test?",
+    options:["Local maximum","Local minimum","Saddle point","Constant function"],
+    answer:2,
+    explanation:"A negative determinant indicates a saddle point."
+  },
+  {
+    q:"What is the value of ∂²z/∂x² if z = x³ + y²?",
+    options:["3x²","6x","2y","6"],
+    answer:1,
+    explanation:"First differentiate to get 3x², then differentiate again to get 6x."
+  },
+  {
+    q:"Which theorem relates a homogeneous function to its partial derivatives?",
+    options:["Pythagoras theorem","Euler's theorem","Binomial theorem","Rolle's theorem"],
+    answer:1,
+    explanation:"Euler's theorem connects the function and its first-order partial derivatives."
+  }
+];
+
+const quizContainer = document.getElementById("quizContainer");
+
+questions.forEach((q,i) => {
+  const article = document.createElement("div");
+  article.className = "quiz-question";
+
+  const title = document.createElement("p");
+  title.textContent = `${i+1}. ${q.q}`;
+  article.appendChild(title);
+
+  q.options.forEach((option,j) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "question" + i;
+    radio.value = j;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    article.appendChild(label);
+  });
+
+  quizContainer.appendChild(article);
+});
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (Number(selected.value) === q.answer) {
+      score++;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  const output = document.getElementById("quizOutput");
+
+  output.textContent =
+    "YOUR SCORE: " + score + " / " + questions.length + "\n" +
+    "UNANSWERED: " + unanswered + "\n\n" +
+    (score === questions.length
+      ? "Excellent! You have mastered this unit."
+      : "Review the explanations below and strengthen your understanding.");
+
+  result.classList.add("show");
+
+  document.querySelectorAll(".quiz-question").forEach((card,i) => {
+    const old = card.querySelector(".quiz-feedback");
+    if (old) old.remove();
+
+    const selected = card.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+
+    if (!selected) {
+      feedback.textContent =
+        "Not answered. " + questions[i].explanation;
+    } else if (Number(selected.value) === questions[i].answer) {
+      feedback.textContent =
+        "Correct. " + questions[i].explanation;
+    } else {
+      feedback.textContent =
+        "Incorrect. Correct answer: " +
+        questions[i].options[questions[i].answer] +
+        ". " + questions[i].explanation;
+    }
+
+    card.appendChild(feedback);
+  });
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* LEARNING PROGRESS */
+
+const sidebarLinks = document.querySelectorAll(".unit-sidebar a");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+function updateProgress() {
+  let completed = 0;
+
+  sidebarLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (!section) return;
+
+    if (section.getBoundingClientRect().bottom < window.innerHeight * 0.65) {
+      completed++;
+    }
+  });
+
+  const percentage = Math.round(
+    completed / sidebarLinks.length * 100
+  );
+
+  progressBar.style.width = percentage + "%";
+  progressText.textContent = percentage + "% explored";
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+updateProgress();
+</script>
+
+</body>
+</html>
