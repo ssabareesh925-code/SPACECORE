@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070912">
+<title>Unit II — Differential Calculus | SPACECORE</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.unit-hero {
+  padding:85px 8%;
+  background:radial-gradient(ellipse at 80% 30%,rgba(154,123,255,.17),transparent 45%),#080c19;
+  border-bottom:1px solid var(--border);
+}
+.unit-hero h1 {
+  font:700 clamp(46px,7vw,80px) var(--display);
+  letter-spacing:-3px;
+  line-height:1.1;
+}
+.unit-hero h1 span {color:var(--purple)}
+.unit-hero p:not(.eyebrow) {
+  color:var(--muted);
+  max-width:680px;
+  margin-top:20px;
+  font-size:14px;
+}
+.unit-layout {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:45px;
+  padding:55px 8% 100px;
+  align-items:start;
+}
+.unit-sidebar {
+  position:sticky;
+  top:100px;
+  padding:22px;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.unit-sidebar h3 {
+  font:600 15px var(--display);
+  margin-bottom:17px;
+}
+.unit-sidebar a {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 8px;
+  border-left:2px solid transparent;
+}
+.unit-sidebar a:hover {
+  color:var(--purple);
+  border-color:var(--purple);
+}
+.lesson {margin-bottom:65px;scroll-margin-top:100px}
+.lesson-label {
+  color:var(--purple);
+  font:11px var(--mono);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+.lesson h2 {
+  font:600 clamp(26px,3.5vw,36px) var(--display);
+  margin-bottom:20px;
+}
+.lesson h3 {
+  font:600 19px var(--display);
+  margin:27px 0 12px;
+}
+.lesson p,.lesson li {
+  color:#a8b2c9;
+  font-size:13px;
+  line-height:2;
+}
+.lesson ul,.lesson ol {padding-left:22px;margin:12px 0}
+.math-box {
+  padding:22px;
+  margin:20px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-left:3px solid var(--purple);
+  border-radius:5px;
+  overflow-x:auto;
+}
+.math-box strong {
+  display:block;
+  color:#b6a2ff;
+  font:12px var(--mono);
+  margin-bottom:12px;
+}
+.equation {
+  color:#f0f3ff;
+  font:17px var(--mono);
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.note {
+  padding:17px;
+  margin:20px 0;
+  background:rgba(154,123,255,.07);
+  border:1px solid rgba(154,123,255,.25);
+  border-radius:5px;
+}
+.note p {color:#c3b9ff}
+.example {
+  padding:25px;
+  margin:22px 0;
+  background:#101629;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.example-tag {
+  color:var(--purple);
+  font:10px var(--mono);
+  letter-spacing:2px;
+}
+.example h3 {margin:12px 0}
+.step {
+  padding:13px 16px;
+  margin:12px 0;
+  background:#0b1120;
+  border-left:2px solid var(--blue);
+}
+.step strong {
+  color:#b6a2ff;
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+.step p {font-family:var(--mono);font-size:12px}
+.concept-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+.concept {
+  padding:20px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:6px;
+}
+.concept h3 {margin:0 0 8px;color:#b6a2ff;font-size:16px}
+.concept p {font-size:12px}
+.tool-panel {
+  padding:25px;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:20px;
+}
+.tool-panel label {
+  display:block;
+  color:#bdc8dc;
+  font-size:12px;
+  margin:13px 0 7px;
+}
+.tool-panel input,.tool-panel select {
+  width:100%;
+  padding:12px;
+  background:#080d1a;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  outline:none;
+}
+.tool-panel input:focus {border-color:var(--purple)}
+.action-btn {
+  border:0;
+  padding:13px 20px;
+  margin-top:16px;
+  width:100%;
+  color:#07101b;
+  background:linear-gradient(100deg,#b6a2ff,#69a9ff);
+  border-radius:5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.tool-result {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  background:#0a1821;
+  border:1px solid rgba(182,162,255,.3);
+  border-radius:5px;
+}
+.tool-result.show {display:block}
+.tool-result p {
+  color:#c9baff;
+  font-family:var(--mono);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.quiz-question {
+  padding:22px;
+  margin:16px 0;
+  background:#111a2e;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.quiz-question p {color:white;margin-bottom:12px}
+.quiz-question label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  padding:8px 0;
+  cursor:pointer;
+}
+.quiz-question input {accent-color:var(--purple);margin-right:8px}
+.quiz-feedback {
+  color:#c9baff;
+  font-size:12px;
+  margin-top:10px;
+}
+.lesson-progress {
+  height:5px;
+  background:#1a2438;
+  border-radius:5px;
+  overflow:hidden;
+  margin-top:15px;
+}
+.lesson-progress div {
+  height:100%;
+  width:0;
+  background:var(--purple);
+  transition:.3s;
+}
+.unit-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:30px;
+  border-top:1px solid var(--border);
+}
+.unit-navigation a {color:#b6a2ff;font-size:12px}
+@media(max-width:850px) {
+  .unit-layout {grid-template-columns:1fr}
+  .unit-sidebar {position:relative;top:auto}
+  .unit-sidebar nav {display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px) {
+  .concept-grid {grid-template-columns:1fr}
+  .math-box,.example {padding:16px}
+  .equation {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#mathematics">Mathematics</a>
+    <a href="../labs.html">Space Labs</a>
+    <a href="../team.html">Our Team</a>
+  </nav>
+</header>
+
+<section class="unit-hero">
+  <p class="eyebrow">ACADEMIC ARCHIVE / U23MA102 / UNIT 02</p>
+  <h1>THE POWER OF<br><span>CHANGE.</span></h1>
+  <p>
+    Discover how mathematical functions change, how their rates
+    of change can be measured, and how differentiation helps
+    engineers analyse motion, optimisation and dynamic systems.
+  </p>
+  <p style="font-family:var(--mono);font-size:11px;color:#b6a2ff;margin-top:25px">
+    UNIT 02 · DIFFERENTIAL CALCULUS · 2026
+  </p>
+</section>
+
+<div class="unit-layout">
+
+<aside class="unit-sidebar">
+  <h3>UNIT CONTENTS</h3>
+  <nav>
+    <a href="#introduction">01. Introduction</a>
+    <a href="#limits">02. Limits</a>
+    <a href="#continuity">03. Continuity</a>
+    <a href="#derivatives">04. Derivatives</a>
+    <a href="#rules">05. Differentiation Rules</a>
+    <a href="#chain">06. Chain Rule</a>
+    <a href="#higher">07. Higher Derivatives</a>
+    <a href="#applications">08. Applications</a>
+    <a href="#calculator">09. Derivative Lab</a>
+    <a href="#quiz">10. Practice Quiz</a>
+  </nav>
+  <div class="lesson-progress"><div id="progressBar"></div></div>
+  <p id="progressText" style="font-size:10px;color:var(--muted);margin-top:8px">0% explored</p>
+</aside>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<section class="lesson" id="introduction">
+  <p class="lesson-label">SECTION 01 / FUNDAMENTALS</p>
+  <h2>Introduction to Differential Calculus</h2>
+
+  <p>
+    Differential calculus is the branch of mathematics that studies
+    how quantities change. It provides a systematic method for
+    determining the instantaneous rate of change of a function.
+  </p>
+
+  <p>
+    The central concept is the derivative. It describes how rapidly
+    one variable changes with respect to another.
+  </p>
+
+  <div class="math-box">
+    <strong>DERIVATIVE NOTATION</strong>
+    <div class="equation">
+      f'(x) = dy/dx
+    </div>
+    <p>Both notations represent the derivative of y = f(x) with respect to x.</p>
+  </div>
+
+  <h3>Why is differentiation important?</h3>
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Motion</h3>
+      <p>Velocity is the rate of change of displacement with respect to time.</p>
+    </div>
+    <div class="concept">
+      <h3>Engineering</h3>
+      <p>Rate of change helps analyse changing physical and electrical quantities.</p>
+    </div>
+    <div class="concept">
+      <h3>Optimisation</h3>
+      <p>Derivatives help identify maximum and minimum values.</p>
+    </div>
+    <div class="concept">
+      <h3>Scientific Models</h3>
+      <p>Differential equations use derivatives to describe evolving systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+
+<section class="lesson" id="limits">
+  <p class="lesson-label">SECTION 02 / FOUNDATIONS</p>
+  <h2>Limits of Functions</h2>
+
+  <p>
+    A limit describes the value that a function approaches as its
+    independent variable approaches a particular point.
+  </p>
+
+  <div class="math-box">
+    <strong>LIMIT NOTATION</strong>
+    <div class="equation">
+      lim x→a f(x) = L
+    </div>
+    <p>This means f(x) approaches L as x approaches a.</p>
+  </div>
+
+  <h3>Basic Limit Laws</h3>
+  <ul>
+    <li>lim [f(x) + g(x)] = lim f(x) + lim g(x).</li>
+    <li>lim [f(x) − g(x)] = lim f(x) − lim g(x).</li>
+    <li>lim [f(x)g(x)] = (lim f(x))(lim g(x)).</li>
+    <li>lim [f(x)/g(x)] = lim f(x) / lim g(x), provided the denominator limit is non-zero.</li>
+  </ul>
+
+  <h3>Standard Limits</h3>
+  <div class="math-box">
+    <strong>IMPORTANT RESULTS</strong>
+    <div class="equation">
+      lim x→0 (sin x)/x = 1<br><br>
+      lim x→0 (tan x)/x = 1<br><br>
+      lim x→0 (1 − cos x)/x² = 1/2<br><br>
+      lim x→0 (eˣ − 1)/x = 1<br><br>
+      lim x→0 ln(1+x)/x = 1
+    </div>
+    <p>Angles are measured in radians in the trigonometric limits.</p>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 01</span>
+    <h3>Evaluate the limit.</h3>
+    <div class="equation">lim x→2 (x² + 3x + 1)</div>
+    <div class="step">
+      <strong>STEP 1 — DIRECT SUBSTITUTION</strong>
+      <p>= 2² + 3(2) + 1</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — SIMPLIFY</strong>
+      <p>= 4 + 6 + 1</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">= 11</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 02</span>
+    <h3>Evaluate the limit.</h3>
+    <div class="equation">lim x→2 (x² − 4)/(x − 2)</div>
+    <div class="step">
+      <strong>STEP 1 — FACTORISE</strong>
+      <p>x² − 4 = (x − 2)(x + 2)</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — CANCEL COMMON FACTOR</strong>
+      <p>= lim x→2 (x + 2)</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — SUBSTITUTE</strong>
+      <p>= 2 + 2</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">= 4</div>
+    </div>
+  </div>
+
+  <h3>Indeterminate Forms</h3>
+  <p>
+    Direct substitution sometimes produces expressions that do not
+    immediately determine the limit.
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      0/0 &nbsp; ∞/∞ &nbsp; 0 × ∞<br>
+      ∞ − ∞ &nbsp; 0⁰ &nbsp; 1∞ &nbsp; ∞⁰
+    </div>
+  </div>
+  <p>
+    These forms require further mathematical treatment, such as
+    factorisation, rationalisation or other suitable methods.
+  </p>
+</section>
+
+<!-- CONTINUITY -->
+
+<section class="lesson" id="continuity">
+  <p class="lesson-label">SECTION 03 / FUNCTION BEHAVIOUR</p>
+  <h2>Continuity of Functions</h2>
+
+  <p>
+    A function is continuous at x = a when its limit at that point
+    exists and equals its actual function value.
+  </p>
+
+  <div class="math-box">
+    <strong>THREE CONDITIONS FOR CONTINUITY</strong>
+    <div class="equation">
+      1. f(a) exists<br><br>
+      2. lim x→a f(x) exists<br><br>
+      3. lim x→a f(x) = f(a)
+    </div>
+  </div>
+
+  <h3>Types of Discontinuity</h3>
+  <div class="concept-grid">
+    <div class="concept">
+      <h3>Removable</h3>
+      <p>A missing point or hole in a function that may be repaired by redefining its value.</p>
+    </div>
+    <div class="concept">
+      <h3>Jump</h3>
+      <p>The left-hand and right-hand limits exist but are unequal.</p>
+    </div>
+    <div class="concept">
+      <h3>Infinite</h3>
+      <p>The function grows without bound near a particular point.</p>
+    </div>
+    <div class="concept">
+      <h3>Oscillatory</h3>
+      <p>The function continues oscillating without approaching a single limit.</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 03</span>
+    <h3>Check continuity at x = 1.</h3>
+    <div class="equation">
+      f(x) = x² + 2x
+    </div>
+    <div class="step">
+      <strong>STEP 1 — FUNCTION VALUE</strong>
+      <p>f(1) = 1² + 2(1) = 3</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — LIMIT</strong>
+      <p>lim x→1 (x² + 2x) = 3</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — COMPARE</strong>
+      <p>lim x→1 f(x) = f(1) = 3</p>
+    </div>
+    <div class="math-box">
+      <strong>CONCLUSION</strong>
+      <div class="equation">f(x) is continuous at x = 1.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DERIVATIVES -->
+
+<section class="lesson" id="derivatives">
+  <p class="lesson-label">SECTION 04 / CORE CONCEPT</p>
+  <h2>Derivative from First Principles</h2>
+
+  <p>
+    The derivative of a function can be defined using the limit
+    of the difference quotient. This is called differentiation
+    from first principles.
+  </p>
+
+  <div class="math-box">
+    <strong>FIRST PRINCIPLE FORMULA</strong>
+    <div class="equation">
+      f'(x) = lim h→0 [f(x+h) − f(x)] / h
+    </div>
+  </div>
+
+  <h3>Geometrical Meaning</h3>
+  <p>
+    The derivative at a point represents the slope of the tangent
+    to the curve at that point.
+  </p>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 04</span>
+    <h3>Differentiate f(x) = x² from first principles.</h3>
+    <div class="step">
+      <strong>STEP 1 — WRITE THE DEFINITION</strong>
+      <p>f'(x) = lim h→0 [f(x+h) − f(x)] / h</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — SUBSTITUTE THE FUNCTION</strong>
+      <p>= lim h→0 [(x+h)² − x²] / h</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — EXPAND</strong>
+      <p>= lim h→0 [x² + 2xh + h² − x²] / h</p>
+    </div>
+    <div class="step">
+      <strong>STEP 4 — SIMPLIFY</strong>
+      <p>= lim h→0 [2xh + h²] / h</p>
+      <p>= lim h→0 (2x + h)</p>
+    </div>
+    <div class="step">
+      <strong>STEP 5 — APPLY LIMIT</strong>
+      <p>= 2x</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">d(x²)/dx = 2x</div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+
+<section class="lesson" id="rules">
+  <p class="lesson-label">SECTION 05 / DIFFERENTIATION TECHNIQUES</p>
+  <h2>Rules of Differentiation</h2>
+
+  <h3>1. Constant Rule</h3>
+  <div class="math-box">
+    <div class="equation">d(c)/dx = 0</div>
+  </div>
+
+  <h3>2. Power Rule</h3>
+  <div class="math-box">
+    <div class="equation">d(xⁿ)/dx = nxⁿ⁻¹</div>
+  </div>
+
+  <h3>3. Constant Multiple Rule</h3>
+  <div class="math-box">
+    <div class="equation">d[cf(x)]/dx = cf'(x)</div>
+  </div>
+
+  <h3>4. Sum and Difference Rule</h3>
+  <div class="math-box">
+    <div class="equation">
+      d(u ± v)/dx = du/dx ± dv/dx
+    </div>
+  </div>
+
+  <h3>5. Product Rule</h3>
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      d(uv)/dx = u(dv/dx) + v(du/dx)
+    </div>
+  </div>
+
+  <h3>6. Quotient Rule</h3>
+  <div class="math-box">
+    <strong>FORMULA</strong>
+    <div class="equation">
+      d(u/v)/dx = [v(du/dx) − u(dv/dx)] / v²
+    </div>
+    <p>Valid where v is non-zero.</p>
+  </div>
+
+  <h3>7. Trigonometric Derivatives</h3>
+  <div class="math-box">
+    <div class="equation">
+      d(sin x)/dx = cos x<br><br>
+      d(cos x)/dx = −sin x<br><br>
+      d(tan x)/dx = sec² x<br><br>
+      d(cot x)/dx = −cosec² x<br><br>
+      d(sec x)/dx = sec x tan x<br><br>
+      d(cosec x)/dx = −cosec x cot x
+    </div>
+  </div>
+
+  <h3>8. Exponential and Logarithmic Derivatives</h3>
+  <div class="math-box">
+    <div class="equation">
+      d(eˣ)/dx = eˣ<br><br>
+      d(aˣ)/dx = aˣ ln a<br><br>
+      d(ln x)/dx = 1/x<br><br>
+      d(logₐ x)/dx = 1/(x ln a)
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 05</span>
+    <h3>Differentiate y = 3x⁴ + 5x² − 7x + 9.</h3>
+    <div class="step">
+      <strong>STEP 1 — APPLY THE POWER RULE</strong>
+      <p>dy/dx = 3(4x³) + 5(2x) − 7(1) + 0</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — SIMPLIFY</strong>
+      <p>= 12x³ + 10x − 7</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">dy/dx = 12x³ + 10x − 7</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 06 — PRODUCT RULE</span>
+    <h3>Differentiate y = x² sin x.</h3>
+    <div class="step">
+      <strong>STEP 1 — IDENTIFY u AND v</strong>
+      <p>u = x², v = sin x</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE</strong>
+      <p>du/dx = 2x, dv/dx = cos x</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — APPLY PRODUCT RULE</strong>
+      <p>dy/dx = x² cos x + 2x sin x</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">dy/dx = 2x sin x + x² cos x</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIN RULE -->
+
+<section class="lesson" id="chain">
+  <p class="lesson-label">SECTION 06 / COMPOSITE FUNCTIONS</p>
+  <h2>Chain Rule</h2>
+
+  <p>
+    The chain rule is used to differentiate composite functions.
+    It is especially useful when one function is contained inside another.
+  </p>
+
+  <div class="math-box">
+    <strong>CHAIN RULE</strong>
+    <div class="equation">
+      If y = f(u), u = g(x), then<br><br>
+      dy/dx = (dy/du)(du/dx)
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 07</span>
+    <h3>Differentiate y = (3x + 2)⁵.</h3>
+    <div class="step">
+      <strong>STEP 1 — IDENTIFY INNER FUNCTION</strong>
+      <p>u = 3x + 2</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE OUTER FUNCTION</strong>
+      <p>dy/du = 5u⁴</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — DIFFERENTIATE INNER FUNCTION</strong>
+      <p>du/dx = 3</p>
+    </div>
+    <div class="step">
+      <strong>STEP 4 — MULTIPLY</strong>
+      <p>dy/dx = 5(3x + 2)⁴ × 3</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">dy/dx = 15(3x + 2)⁴</div>
+    </div>
+  </div>
+
+  <h3>Implicit Differentiation</h3>
+  <p>
+    Sometimes x and y appear together in an equation and y is not
+    explicitly isolated. In such cases, differentiate both sides
+    with respect to x, treating y as a function of x.
+  </p>
+
+  <div class="math-box">
+    <strong>IMPORTANT RESULT</strong>
+    <div class="equation">
+      d(yⁿ)/dx = nyⁿ⁻¹(dy/dx)
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 08</span>
+    <h3>Find dy/dx if x² + y² = 25.</h3>
+    <div class="step">
+      <strong>STEP 1 — DIFFERENTIATE BOTH SIDES</strong>
+      <p>2x + 2y(dy/dx) = 0</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — REARRANGE</strong>
+      <p>2y(dy/dx) = −2x</p>
+    </div>
+    <div class="step">
+      <strong>STEP 3 — SOLVE</strong>
+      <p>dy/dx = −x/y</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">dy/dx = −x/y</div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHER DERIVATIVES -->
+
+<section class="lesson" id="higher">
+  <p class="lesson-label">SECTION 07 / ADVANCED DIFFERENTIATION</p>
+  <h2>Higher-Order Derivatives</h2>
+
+  <p>
+    Differentiating a function more than once produces higher-order
+    derivatives. The second derivative measures the rate of change
+    of the first derivative.
+  </p>
+
+  <div class="math-box">
+    <strong>NOTATION</strong>
+    <div class="equation">
+      First derivative: dy/dx<br><br>
+      Second derivative: d²y/dx²<br><br>
+      Third derivative: d³y/dx³<br><br>
+      nth derivative: dⁿy/dxⁿ
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="example-tag">SOLVED EXAMPLE 09</span>
+    <h3>Find the first and second derivatives of y = x⁴.</h3>
+    <div class="step">
+      <strong>STEP 1 — FIRST DERIVATIVE</strong>
+      <p>dy/dx = 4x³</p>
+    </div>
+    <div class="step">
+      <strong>STEP 2 — DIFFERENTIATE AGAIN</strong>
+      <p>d²y/dx² = 12x²</p>
+    </div>
+    <div class="math-box">
+      <strong>FINAL ANSWER</strong>
+      <div class="equation">
+        y' = 4x³<br>
+        y'' = 12x²
+      </div>
+    </div>
+  </div>
+
+  <h3>Physical Interpretation</h3>
+  <p>
+    If displacement is represented by s(t), then:
+  </p>
+  <div class="math-box">
+    <div class="equation">
+      Velocity: v = ds/dt<br><br>
+      Acceleration: a = d²s/dt²
+    </div>
+  </div>
+
+  <p>
+    Thus, the first derivative of displacement gives velocity,
+    while its second derivative gives acceleration.
+  </p>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="lesson" id="applications">
+  <p class="lesson-label">SECTION 08 / ENGINEERING APPLICATIONS</p>
+  <h2>Differentiation in Engineering</h2>
+
+  <h3>1. Motion Analysis</h3>
+  <p>
+    Differentiation converts a displacement function into velocity
+    and acceleration functions. This is fundamental to analysing
+    moving vehicles, machines and spacecraft.
+  </p>
+
+  <div class="math-box">
+    <strong>MOTION RELATIONSHIPS</strong>
+    <div class="equation">
+      v(t) = ds/dt<br><br>
+      a(t) = dv/dt = d²s/dt²
+    </div>
+  </div>
+
+  <h3>2. Optimisation</h3>
+  <p>
+    Engineers use derivatives to locate stationary points of a
+    function. These points may represent maximum or minimum values.
+  </p>
+
+  <div class="math-box">
+    <strong>STATIONARY POINT CONDITION</strong>
+    <div class="equation">f'(x) = 0</div>
+    <p>This condition identifies stationary points; further testing is needed to classify them.</p>
+  </div>
+
+  <h3>3. Second Derivative Test</h3>
+  <div class="math-box">
+    <div class="equation">
+      If f'(a) = 0 and f''(a) > 0,<br>
+      a is a local minimum.<br><br>
+      If f'(a) = 0 and f''(a) < 0,<br>
+      a is a local maximum.
+    </div>
+  </div>
+
+  <h3>4. Fuel Consumption Optimisation</h3>
+  <p>
+    Consider an illustrative fuel consumption model C(v), where
+    v represents vehicle speed. Differentiation can help identify
+    candidate speeds at which the model has a stationary value.
+  </p>
+
+  <div class="math-box">
+    <strong>OPTIMISATION CONDITION</strong>
+    <div class="equation">
+      dC/dv = 0
+    </div>
+    <p>The model must be validated against real vehicle data before using it to recommend a driving speed.</p>
+  </div>
+
+  <h3>5. Space Science Applications</h3>
+  <p>
+    In orbital mechanics, derivatives are used to describe the
+    changing position and velocity of an object. More advanced
+    physical models combine differentiation with gravitational laws.
+  </p>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="lesson" id="calculator">
+  <p class="lesson-label">SECTION 09 / INTERACTIVE EXPERIMENT</p>
+  <h2>Differentiation Lab</h2>
+
+  <p>
+    Enter a polynomial and calculate its first derivative,
+    second derivative and value at a selected point.
+  </p>
+
+  <div class="tool-panel">
+    <label for="polyA">Coefficient of x³</label>
+    <input id="polyA" type="number" value="2" step="any">
+
+    <label for="polyB">Coefficient of x²</label>
+    <input id="polyB" type="number" value="3" step="any">
+
+    <label for="polyC">Coefficient of x</label>
+    <input id="polyC" type="number" value="4" step="any">
+
+    <label for="polyD">Constant term</label>
+    <input id="polyD" type="number" value="5" step="any">
+
+    <label for="pointX">Evaluate at x =</label>
+    <input id="pointX" type="number" value="2" step="any">
+
+    <button class="action-btn" onclick="differentiatePolynomial()">CALCULATE DERIVATIVES ↗</button>
+
+    <div class="tool-result" id="derivativeResult" aria-live="polite">
+      <p id="derivativeOutput"></p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>This calculator handles polynomials of the form ax³ + bx² + cx + d. It is not a general-purpose symbolic differentiation engine.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="lesson" id="quiz">
+  <p class="lesson-label">SECTION 10 / KNOWLEDGE ASSESSMENT</p>
+  <h2>Unit II Practice Quiz</h2>
+  <p>Test your understanding of limits, continuity and differentiation.</p>
+
+  <div id="quizContainer"></div>
+
+  <button class="action-btn" onclick="submitQuiz()">SUBMIT ANSWERS ↗</button>
+
+  <div class="tool-result" id="quizResult" aria-live="polite">
+    <p id="quizOutput"></p>
+  </div>
+</section>
+
+<div class="unit-navigation">
+  <a href="unit-1-matrices.html">← Previous: Unit I</a>
+  <a href="unit-3-multivariable-calculus.html">Next: Unit III →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span><span>SPACECORE</span>
+  </a>
+  <p>Exploring the universe through the power of mathematics.</p>
+  <div class="footer-bottom">
+    <span>© 2026 SPACECORE</span>
+    <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+    <span>OCTANE DEMONS</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+
+<script>
+/* POLYNOMIAL DIFFERENTIATION LAB */
+
+function differentiatePolynomial() {
+  const ids = ["polyA","polyB","polyC","polyD","pointX"];
+  const values = ids.map(id => Number(document.getElementById(id).value));
+  const output = document.getElementById("derivativeOutput");
+  const result = document.getElementById("derivativeResult");
+
+  if (values.some(value => !Number.isFinite(value))) {
+    output.textContent = "Please enter valid finite numbers.";
+    result.classList.add("show");
+    return;
+  }
+
+  const [a,b,c,d,x] = values;
+
+  const first = 3*a*x*x + 2*b*x + c;
+  const second = 6*a*x + 2*b;
+  const original = a*x*x*x + b*x*x + c*x + d;
+
+  function term(coefficient, variable, power) {
+    if (coefficient === 0) return "";
+
+    const sign = coefficient < 0 ? " − " : " + ";
+    const magnitude = Math.abs(coefficient);
+
+    let body = "";
+
+    if (power === 0) {
+      body = String(magnitude);
+    } else {
+      body = (magnitude === 1 ? "" : magnitude) + variable;
+      if (power > 1) body += "^" + power;
+    }
+
+    return {sign,body};
+  }
+
+  function polynomialString(terms) {
+    let text = "";
+
+    terms.forEach(([coefficient,variable,power]) => {
+      if (coefficient === 0) return;
+
+      const item = term(coefficient,variable,power);
+      if (!item) return;
+
+      if (!text) {
+        text = (coefficient < 0 ? "−" : "") + item.body;
+      } else {
+        text += item.sign + item.body;
+      }
+    });
+
+    return text || "0";
+  }
+
+  const originalText = polynomialString([
+    [a,"x",3],[b,"x",2],[c,"x",1],[d,"",0]
+  ]);
+
+  const firstText = polynomialString([
+    [3*a,"x",2],[2*b,"x",1],[c,"",0]
+  ]);
+
+  const secondText = polynomialString([
+    [6*a,"x",1],[2*b,"",0]
+  ]);
+
+  output.textContent =
+    "ORIGINAL FUNCTION\n" +
+    "f(x) = " + originalText + "\n\n" +
+    "FIRST DERIVATIVE\n" +
+    "f'(x) = " + firstText + "\n" +
+    "f'(" + x + ") = " + first + "\n\n" +
+    "SECOND DERIVATIVE\n" +
+    "f''(x) = " + secondText + "\n" +
+    "f''(" + x + ") = " + second + "\n\n" +
+    "FUNCTION VALUE\n" +
+    "f(" + x + ") = " + original;
+
+  result.classList.add("show");
+}
+
+/* QUIZ DATA */
+
+const questions = [
+  {
+    q:"What does the derivative of a function represent?",
+    options:["Area under a curve","Instantaneous rate of change","Matrix order","Constant value"],
+    answer:1,
+    explanation:"A derivative measures the instantaneous rate of change."
+  },
+  {
+    q:"What is the derivative of x⁵?",
+    options:["5x⁴","x⁴","5x⁵","4x⁵"],
+    answer:0,
+    explanation:"Using the power rule, d(xⁿ)/dx = nxⁿ⁻¹."
+  },
+  {
+    q:"What is the derivative of sin x?",
+    options:["−cos x","tan x","cos x","−sin x"],
+    answer:2,
+    explanation:"The derivative of sin x is cos x."
+  },
+  {
+    q:"What is the derivative of a constant?",
+    options:["1","0","The constant itself","Undefined"],
+    answer:1,
+    explanation:"The derivative of a constant is zero."
+  },
+  {
+    q:"Which rule is used to differentiate a product of two functions?",
+    options:["Chain rule","Quotient rule","Product rule","Power rule"],
+    answer:2,
+    explanation:"The product rule differentiates a product of two functions."
+  },
+  {
+    q:"What is the derivative of eˣ?",
+    options:["xeˣ","eˣ","ln x","1/x"],
+    answer:1,
+    explanation:"The exponential function eˣ is its own derivative."
+  },
+  {
+    q:"What is the second derivative of x³?",
+    options:["3x²","6x","6","x"],
+    answer:1,
+    explanation:"First derivative is 3x²; second derivative is 6x."
+  },
+  {
+    q:"What is the derivative of displacement with respect to time?",
+    options:["Acceleration","Force","Velocity","Momentum"],
+    answer:2,
+    explanation:"Velocity is the time derivative of displacement."
+  },
+  {
+    q:"What is the derivative of ln x?",
+    options:["x","1/x","eˣ","ln x"],
+    answer:1,
+    explanation:"The derivative of ln x is 1/x for x > 0."
+  },
+  {
+    q:"What condition identifies a stationary point?",
+    options:["f(x) = 0","f''(x) = 0","f'(x) = 0","f(x) = 1"],
+    answer:2,
+    explanation:"A differentiable function has a stationary point where its first derivative is zero."
+  }
+];
+
+const quizContainer = document.getElementById("quizContainer");
+
+questions.forEach((q,i) => {
+  const article = document.createElement("div");
+  article.className = "quiz-question";
+
+  const title = document.createElement("p");
+  title.textContent = `${i+1}. ${q.q}`;
+  article.appendChild(title);
+
+  q.options.forEach((option,j) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "question" + i;
+    radio.value = j;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    article.appendChild(label);
+  });
+
+  quizContainer.appendChild(article);
+});
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (Number(selected.value) === q.answer) {
+      score++;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  const output = document.getElementById("quizOutput");
+
+  output.textContent =
+    `YOUR SCORE: ${score} / ${questions.length}\n` +
+    `UNANSWERED: ${unanswered}\n\n` +
+    (score === questions.length
+      ? "Excellent! You have mastered the fundamentals."
+      : "Review the explanations below to improve your understanding.");
+
+  result.classList.add("show");
+
+  document.querySelectorAll(".quiz-question").forEach((card,i) => {
+    const old = card.querySelector(".quiz-feedback");
+    if (old) old.remove();
+
+    const selected = card.querySelector(
+      `input[name="question${i}"]:checked`
+    );
+
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+
+    if (!selected) {
+      feedback.textContent = "Not answered. " + questions[i].explanation;
+    } else if (Number(selected.value) === questions[i].answer) {
+      feedback.textContent = "Correct. " + questions[i].explanation;
+    } else {
+      feedback.textContent =
+        "Incorrect. Correct answer: " +
+        questions[i].options[questions[i].answer] +
+        ". " + questions[i].explanation;
+    }
+
+    card.appendChild(feedback);
+  });
+
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* LEARNING PROGRESS */
+
+const sidebarLinks = document.querySelectorAll(".unit-sidebar a");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+function updateProgress() {
+  let completed = 0;
+
+  sidebarLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (!section) return;
+
+    if (section.getBoundingClientRect().bottom < window.innerHeight * 0.65) {
+      completed++;
+    }
+  });
+
+  const percentage = Math.round(completed / sidebarLinks.length * 100);
+  progressBar.style.width = percentage + "%";
+  progressText.textContent = percentage + "% explored";
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+updateProgress();
+</script>
+
+</body>
+</html>
